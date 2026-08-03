@@ -24,7 +24,7 @@ export default function Home() {
           <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div 
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80')` }}
+              style={{ backgroundImage: `url('/images/hero_slide_1.jpg')` }}
             />
             {/* Dark gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
@@ -51,7 +51,7 @@ export default function Home() {
           <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div 
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=600&q=80')` }}
+              style={{ backgroundImage: `url('/images/hero_slide_2.jpg')` }}
             />
             {/* Dark gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
@@ -73,7 +73,7 @@ export default function Home() {
           <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div 
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&w=600&q=80')` }}
+              style={{ backgroundImage: `url('/images/hero_slide_3.jpg')` }}
             />
             {/* Dark gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
@@ -99,7 +99,7 @@ export default function Home() {
           <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div 
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
-              style={{ backgroundImage: `url('https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=600&q=80')` }}
+              style={{ backgroundImage: `url('/images/kids_bookshelf.jpg')` }}
             />
             {/* Dark gradient overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent pointer-events-none" />
@@ -184,7 +184,7 @@ export default function Home() {
                 <div className="overflow-hidden rounded-xl aspect-video relative bg-slate-200">
                   <div 
                     className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
-                    style={{ backgroundImage: `url('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80')` }}
+                    style={{ backgroundImage: `url('/images/leather_recliner.jpg')` }}
                   />
                 </div>
                 <span className="text-accent font-bold text-[10px] uppercase tracking-widest block">{t('blog_tag_1')}</span>
@@ -200,7 +200,7 @@ export default function Home() {
                 <div className="overflow-hidden rounded-xl aspect-video relative bg-slate-200">
                   <div 
                     className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
-                    style={{ backgroundImage: `url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=600&q=80')` }}
+                    style={{ backgroundImage: `url('/images/aiko_bedroom_vanity.jpg')` }}
                   />
                 </div>
                 <span className="text-accent font-bold text-[10px] uppercase tracking-widest block">{t('blog_tag_2')}</span>
@@ -216,7 +216,7 @@ export default function Home() {
                 <div className="overflow-hidden rounded-xl aspect-video relative bg-slate-200">
                   <div 
                     className="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
-                    style={{ backgroundImage: `url('https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80')` }}
+                    style={{ backgroundImage: `url('/images/italy_office_shelf.jpg')` }}
                   />
                 </div>
                 <span className="text-accent font-bold text-[10px] uppercase tracking-widest block">{t('blog_tag_3')}</span>
@@ -235,7 +235,7 @@ export default function Home() {
               <div className="relative rounded-2xl overflow-hidden h-80 group shadow-md border border-light-border dark:border-dark-border">
                 <div 
                   className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
-                  style={{ backgroundImage: `url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80')` }}
+                  style={{ backgroundImage: `url('/images/italy_outdoor_sofa.jpg')` }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/10 flex flex-col justify-end p-8 text-white z-10">
                   <h4 className="font-manrope font-bold text-xl text-white">{t('project_title_1')}</h4>
@@ -246,7 +246,7 @@ export default function Home() {
               <div className="relative rounded-2xl overflow-hidden h-80 group shadow-md border border-light-border dark:border-dark-border">
                 <div 
                   className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" 
-                  style={{ backgroundImage: `url('https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80')` }}
+                  style={{ backgroundImage: `url('/images/promo_grid_office.jpg')` }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/50 to-black/10 flex flex-col justify-end p-8 text-white z-10">
                   <h4 className="font-manrope font-bold text-xl text-white">{t('project_title_2')}</h4>

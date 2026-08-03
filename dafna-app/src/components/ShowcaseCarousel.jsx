@@ -18,28 +18,28 @@ export default function ShowcaseCarousel() {
       title: t('hero_title_1'),
       sub: t('hero_tag_1'),
       desc: t('hero_sub_1'),
-      image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1600&q=80"
+      image: "/images/leather_recliner.jpg"
     },
     {
       id: 2,
       title: t('hero_title_2'),
       sub: t('hero_tag_2'),
       desc: t('hero_sub_2'),
-      image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=1600&q=80"
+      image: "/images/minimalist_sideboard.jpg"
     },
     {
       id: 3,
       title: t('hero_title_3'),
       sub: t('hero_tag_3'),
       desc: t('hero_sub_3'),
-      image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1600&q=80"
+      image: "/images/nightstand_set.jpg"
     },
     {
       id: 4,
       title: t('hero_title_4'),
       sub: t('hero_tag_4'),
       desc: t('hero_sub_4'),
-      image: "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1600&q=80"
+      image: "/images/showcase_carousel_4.jpg"
     }
   ];
 

@@ -11,7 +11,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 124,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=700&q=80",
+    image: "/images/nordic_armchair.jpg",
     colors: ["Light Grey", "Charcoal", "Emerald Blue"],
     colorHex: ["#D1D5DB", "#4B5563", "#1E3A8A"],
     specs: {
@@ -33,7 +33,7 @@ export const mockProducts = [
     rating: 5.0,
     reviewsCount: 82,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1595515106969-1ce29566ff1c?auto=format&fit=crop&w=700&q=80",
+    image: "/images/heritage_table.jpg",
     colors: ["Walnut Oak", "Natural Oak"],
     colorHex: ["#4E3629", "#D2B48C"],
     specs: {
@@ -55,7 +55,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 145,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=700&q=80",
+    image: "/images/velvet_sofa.jpg",
     colors: ["Azure Blue", "Emerald Green", "Royal Grey"],
     colorHex: ["#005cab", "#047857", "#374151"],
     specs: {
@@ -77,7 +77,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 54,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80",
+    image: "/images/minimalist_sideboard.jpg",
     colors: ["Natural Oak", "Dark Walnut"],
     colorHex: ["#D2B48C", "#4E3629"],
     specs: {
@@ -99,7 +99,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 39,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80",
+    image: "/images/leather_recliner.jpg",
     colors: ["Chestnut Brown", "Carbon Black"],
     colorHex: ["#78350F", "#111827"],
     specs: {
@@ -121,7 +121,7 @@ export const mockProducts = [
     rating: 4.7,
     reviewsCount: 63,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=700&q=80",
+    image: "/images/lounge_chair.jpg",
     colors: ["Mustard Gold", "Teal Green", "Soft Pink"],
     colorHex: ["#F59E0B", "#0D9488", "#EC4899"],
     specs: {
@@ -143,7 +143,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 42,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=80",
+    image: "/images/kids_bookshelf.jpg",
     colors: ["Natural Birch", "Pastel Rainbow"],
     colorHex: ["#F9F6F0", "#F472B6"],
     specs: {
@@ -165,7 +165,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 46,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nowy_lounge_sofa.jpg",
     colors: ["Cognac Leather", "Midnight Black"],
     colorHex: ["#B45309", "#111827"],
     specs: {
@@ -187,7 +187,7 @@ export const mockProducts = [
     rating: 4.7,
     reviewsCount: 58,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=800&q=80",
+    image: "/images/aiko_accent_chair.jpg",
     colors: ["Natural Rattan", "Painted White"],
     colorHex: ["#D97706", "#FFFFFF"],
     specs: {
@@ -211,7 +211,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 68,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80",
+    image: "/images/luxury_bed.jpg",
     colors: ["Platinum Grey", "Oatmeal Beige", "Deep Blue"],
     colorHex: ["#9CA3AF", "#F5F5DC", "#1E3A8A"],
     specs: {
@@ -233,7 +233,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 29,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nightstand_set.jpg",
     colors: ["Natural Timber", "Matt Black Oak"],
     colorHex: ["#D2B48C", "#1F2937"],
     specs: {
@@ -255,7 +255,7 @@ export const mockProducts = [
     rating: 5.0,
     reviewsCount: 52,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80",
+    image: "/images/bedroom_wardrobe.jpg",
     colors: ["Smoked Mirror & Oak", "White Gloss"],
     colorHex: ["#4B5563", "#FFFFFF"],
     specs: {
@@ -277,7 +277,7 @@ export const mockProducts = [
     rating: 4.7,
     reviewsCount: 34,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80",
+    image: "/images/aiko_bedroom_vanity.jpg",
     colors: ["Natural Birch", "Dusty Rose"],
     colorHex: ["#E3DAC9", "#F472B6"],
     specs: {
@@ -299,7 +299,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 31,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nowy_bedroom_desk.jpg",
     colors: ["White & Oak", "Pure White"],
     colorHex: ["#D2B48C", "#FFFFFF"],
     specs: {
@@ -323,7 +323,7 @@ export const mockProducts = [
     rating: 4.7,
     reviewsCount: 96,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1505797149-43b0069ec26b?auto=format&fit=crop&w=700&q=80",
+    image: "/images/ergonomic_chair.jpg",
     colors: ["Black", "White Mesh"],
     colorHex: ["#000000", "#E5E7EB"],
     specs: {
@@ -345,7 +345,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 47,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=800&q=80",
+    image: "/images/wooden_bookshelf.jpg",
     colors: ["Natural Birch", "Matt Charcoal"],
     colorHex: ["#E3DAC9", "#1F2937"],
     specs: {
@@ -367,7 +367,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 19,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1517502884422-41eaead166d4?auto=format&fit=crop&w=800&q=80",
+    image: "/images/conference_table.jpg",
     colors: ["Dark Wenge", "White Melamine"],
     colorHex: ["#271C19", "#FFFFFF"],
     specs: {
@@ -389,7 +389,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 38,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nowy_desk.jpg",
     colors: ["Oak & Black Steel", "Walnut & Silver"],
     colorHex: ["#D2B48C", "#4E3629"],
     specs: {
@@ -411,7 +411,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 55,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1541558869434-2840d308329a?auto=format&fit=crop&w=800&q=80",
+    image: "/images/dafna_office_chair.jpg",
     colors: ["Cognac Brown", "Midnight Black"],
     colorHex: ["#78350F", "#111827"],
     specs: {
@@ -433,7 +433,7 @@ export const mockProducts = [
     rating: 4.8,
     reviewsCount: 29,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80",
+    image: "/images/italy_office_shelf.jpg",
     colors: ["Black Steel & Clear Glass", "Gold & Smoke Glass"],
     colorHex: ["#111827", "#B45309"],
     specs: {
@@ -457,7 +457,7 @@ export const mockProducts = [
     rating: 4.6,
     reviewsCount: 41,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=700&q=80",
+    image: "/images/outdoor_set.jpg",
     colors: ["Rattan Brown", "Rattan Grey"],
     colorHex: ["#7C2D12", "#4B5563"],
     specs: {
@@ -479,7 +479,7 @@ export const mockProducts = [
     rating: 4.7,
     reviewsCount: 31,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1560185007-c5ca9d2c014d?auto=format&fit=crop&w=700&q=80",
+    image: "/images/garden_lounger.jpg",
     colors: ["Teak Wood Golden", "Bleached Grey"],
     colorHex: ["#D97706", "#9CA3AF"],
     specs: {
@@ -545,7 +545,7 @@ export const mockProducts = [
     rating: 4.6,
     reviewsCount: 44,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?auto=format&fit=crop&w=800&q=80",
+    image: "/images/nowy_outdoor_chair.jpg",
     colors: ["Anthracite", "White"],
     colorHex: ["#374151", "#FFFFFF"],
     specs: {
@@ -567,7 +567,7 @@ export const mockProducts = [
     rating: 4.9,
     reviewsCount: 18,
     inStock: true,
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+    image: "/images/italy_outdoor_sofa.jpg",
     colors: ["Charcoal Grey", "Sand Beige"],
     colorHex: ["#374151", "#F5DEB3"],
     specs: {

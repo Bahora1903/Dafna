@@ -76,7 +76,7 @@ export default function About() {
             <div className="w-full md:w-1/2">
               <div className="overflow-hidden rounded-2xl aspect-[4/3] shadow-md border border-light-border dark:border-dark-border bg-slate-100 dark:bg-dark-card">
                 <img 
-                  src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=80" 
+                  src="/images/about_workspace_1.jpg" 
                   alt="Dafna 1995" 
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   loading="lazy"
@@ -103,7 +103,7 @@ export default function About() {
             <div className="w-full md:w-1/2">
               <div className="overflow-hidden rounded-2xl aspect-[4/3] shadow-md border border-light-border dark:border-dark-border bg-slate-100 dark:bg-dark-card">
                 <img 
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" 
+                  src="/images/about_team.jpg" 
                   alt="Dafna Modern Office Space 2005" 
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   loading="lazy"
@@ -130,7 +130,7 @@ export default function About() {
             <div className="w-full md:w-1/2">
               <div className="overflow-hidden rounded-2xl aspect-[4/3] shadow-md border border-light-border dark:border-dark-border bg-slate-100 dark:bg-dark-card">
                 <img 
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" 
+                  src="/images/italy_outdoor_sofa.jpg" 
                   alt="Dafna 2016" 
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   loading="lazy"
@@ -157,7 +157,7 @@ export default function About() {
             <div className="w-full md:w-1/2">
               <div className="overflow-hidden rounded-2xl aspect-[4/3] shadow-md border border-light-border dark:border-dark-border bg-slate-100 dark:bg-dark-card">
                 <img 
-                  src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=700&q=80" 
+                  src="/images/italy_office_shelf.jpg" 
                   alt="Dafna 2026" 
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   loading="lazy"

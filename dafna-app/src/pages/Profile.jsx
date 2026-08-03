@@ -27,7 +27,7 @@ export default function Profile() {
           <div className="relative">
             <div className="w-16 h-16 rounded-full border-2 border-primary overflow-hidden bg-slate-200">
               <img 
-                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" 
+                src="/images/user_avatar.jpg" 
                 alt={user.name} 
                 className="w-full h-full object-cover" 
               />
