@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  * {
+    @apply transition-all duration-300 ease-in-out;
+  }
+  body {
+    @apply bg-light-bg text-light-text-main dark:bg-dark-bg dark:text-dark-text-main font-inter antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-manrope text-light-text-main dark:text-dark-text-main font-extrabold tracking-tight;
+  }
+}
+
+/* Custom CSS Helpers */
+.glass-nav {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.product-card:hover .action-btns {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbars */
+.custom-scrollbar::-webkit-scrollbar {
+  height: 4px;
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-light-bg dark:bg-dark-bg;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-primary/20 dark:bg-dark-primary/20 rounded-full hover:bg-primary/40;
+}
+
+/* Scroll Hide */
+.custom-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Shimmer Shading for Loading Skeletons */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-bg {
+  background: linear-gradient(90deg, #FAFAF8 25%, #E5E7EB 50%, #FAFAF8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .shimmer-bg {
+  background: linear-gradient(90deg, #111827 25%, #1E293B 50%, #111827 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Active carousel dots style */
+.carousel-dot-active {
+  @apply bg-primary dark:bg-dark-primary w-6;
+}
