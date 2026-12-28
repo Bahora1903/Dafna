@@ -1,145 +1,254 @@
-import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import React, { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { resolveImageUrl } from '../api/client';
+import { authApi, ordersApi } from '../api/endpoints';
+import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
+import { useToast } from '../context/ToastContext';
+import { useWebSocket } from '../context/WebSocketContext';
+
+const STATUS_STYLE = {
+  new: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+  confirmed: 'bg-indigo-500/10 text-indigo-600 dark:text-indigo-400',
+  in_progress: 'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  completed: 'bg-green-500/10 text-green-600 dark:text-green-400',
+  cancelled: 'bg-red-500/10 text-red-600 dark:text-red-400',
+};
 
 export default function Profile() {
   const { t } = useLanguage();
+  const { user, isAdmin, updateUser, logout } = useAuth();
+  const { showToast } = useToast();
+  const { subscribe } = useWebSocket();
   const navigate = useNavigate();
 
-  const [user, setUser] = useState({
-    name: "Madina Karimova",
-    email: "madina.karimova@gmail.com",
-    phone: "+998 90 123-45-67",
-    address: "24 Navoi Avenue, Tashkent"
+  const [form, setForm] = useState({
+    name: user?.name || '',
+    email: user?.email || '',
+    phone: user?.phone || '',
   });
+  const [saving, setSaving] = useState(false);
+  const [orders, setOrders] = useState([]);
+  const [loadingOrders, setLoadingOrders] = useState(true);
 
-  const orders = [
-    { num: "#AZ-90412", date: "July 28, 2026", status: "In Transit", total: "$1,890.00", items: "Nordic Velvet Azure Sofa x1" },
-    { num: "#AZ-88301", date: "June 12, 2026", status: "Delivered", total: "$499.00", items: "Nordic Comfort Armchair x1" }
-  ];
+  useEffect(() => {
+    if (user) {
+      setForm({
+        name: user.name || '',
+        email: user.email || '',
+        phone: user.phone || '',
+      });
+    }
+  }, [user]);
+
+  const loadOrders = useCallback(async () => {
+    setLoadingOrders(true);
+    try {
+      const data = await ordersApi.myOrders();
+      setOrders(Array.isArray(data) ? data : []);
+    } catch (err) {
+      showToast(err.message || 'Ошибка загрузки заказов', 'error');
+    } finally {
+      setLoadingOrders(false);
+    }
+  }, [showToast]);
+
+  useEffect(() => {
+    loadOrders();
+  }, [loadOrders]);
+
+  // Live order status updates via WebSocket
+  useEffect(() => {
+    return subscribe((evt) => {
+      if (evt.event === 'order_created' || evt.event === 'order_status_updated') {
+        loadOrders();
+      }
+    });
+  }, [subscribe, loadOrders]);
+
+  const handleSave = async (e) => {
+    e.preventDefault();
+    setSaving(true);
+    try {
+      const updated = await authApi.updateMe({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        phone: form.phone.trim() || null,
+      });
+      updateUser(updated);
+      showToast('Профиль успешно обновлён!', 'success');
+    } catch (err) {
+      showToast(err.message || 'Не удалось сохранить изменения', 'error');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    await logout();
+    navigate('/', { replace: true });
+  };
+
+  const handleAvatarUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const updated = await authApi.uploadAvatar(file);
+      updateUser(updated);
+      showToast('Аватар обновлён', 'success');
+    } catch (err) {
+      showToast(err.message || 'Ошибка загрузки аватара', 'error');
+    }
+  };
 
   return (
     <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-10 space-y-8">
-      
-      {/* Header Profile Dashboard */}
       <section className="bg-white dark:bg-dark-card p-6 md:p-8 rounded-2xl border border-light-border dark:border-dark-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
         <div className="flex items-center gap-5">
-          <div className="relative">
-            <div className="w-16 h-16 rounded-full border-2 border-primary overflow-hidden bg-slate-200">
-              <img 
-                src="/images/user_avatar.jpg" 
-                alt={user.name} 
-                className="w-full h-full object-cover" 
-              />
+          <label className="relative cursor-pointer group">
+            <div className="w-16 h-16 rounded-full border-2 border-primary overflow-hidden bg-slate-200 flex items-center justify-center">
+              {user?.avatar_url ? (
+                <img src={resolveImageUrl(user.avatar_url)} alt={user.name} className="w-full h-full object-cover" />
+              ) : (
+                <span className="material-symbols-outlined text-3xl text-slate-500">person</span>
+              )}
             </div>
-            <div className="absolute bottom-0 right-0 w-4.5 h-4.5 bg-green-500 border-2 border-white dark:border-dark-card rounded-full" />
-          </div>
+            <input type="file" accept="image/png,image/jpeg,image/webp" className="hidden" onChange={handleAvatarUpload} />
+            <div className="absolute bottom-0 right-0 w-5 h-5 bg-primary text-white rounded-full flex items-center justify-center text-[10px]">
+              <span className="material-symbols-outlined text-xs">edit</span>
+            </div>
+          </label>
           <div className="space-y-1 text-center md:text-left">
-            <h2 className="font-manrope font-bold text-xl text-light-text-main dark:text-white">{user.name}</h2>
-            <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary dark:text-dark-primary text-[10px] font-bold uppercase tracking-wider">
-              {t('premium_member')}
-            </span>
+            <h2 className="font-manrope font-bold text-xl text-light-text-main dark:text-white">{user?.name}</h2>
+            <div className="flex flex-wrap justify-center md:justify-start gap-2">
+              <span className="inline-block px-3 py-1 rounded-full bg-primary/10 text-primary dark:text-dark-primary text-[10px] font-bold uppercase">
+                {user?.role}
+              </span>
+              {user?.is_premium && (
+                <span className="inline-block px-3 py-1 rounded-full bg-amber-500/15 text-amber-600 text-[10px] font-bold uppercase">
+                  {t('premium_member')}
+                </span>
+              )}
+            </div>
           </div>
         </div>
 
-        <div className="flex gap-4">
-          <Link 
-            to="/addresses"
-            className="px-4 py-2 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-bold rounded-lg text-light-text-main dark:text-white active:scale-95 transition-all"
-          >
+        <div className="flex flex-wrap justify-center gap-3">
+          {isAdmin && (
+            <Link to="/admin" className="px-4 py-2 bg-slate-900 text-white text-xs font-bold rounded-lg shadow-md">
+              Админ-панель
+            </Link>
+          )}
+          <Link to="/addresses" className="px-4 py-2 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-bold rounded-lg">
             {t('address_title')}
           </Link>
-          <button 
-            onClick={() => alert("Personal discount code is DAFNA15. Apply at checkout for 15% off!")}
-            className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg active:scale-95 transition-all shadow-md"
+          <button
+            onClick={() => showToast('Ваш промокод на скидку 15%: DAFNA15', 'info', 6000)}
+            className="px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg shadow-md"
           >
             {t('get_promo')}
+          </button>
+          <button
+            onClick={handleLogout}
+            className="px-4 py-2 border border-red-500/40 text-red-500 text-xs font-bold rounded-lg hover:bg-red-500/10"
+          >
+            Выйти
           </button>
         </div>
       </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        {/* Left Form Update Details */}
-        <section className="lg:col-span-4 bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
-          <h3 className="font-manrope font-bold text-base text-light-text-main dark:text-white pb-3 border-b border-light-border/60 dark:border-dark-border/40">
+        <form
+          onSubmit={handleSave}
+          className="lg:col-span-4 bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm"
+        >
+          <h3 className="font-manrope font-bold text-base pb-3 border-b border-light-border/60 dark:border-dark-border/40">
             {t('personal_info')}
           </h3>
-
           <div className="space-y-3 text-xs">
-            <div className="space-y-1">
-              <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">{t('full_name')}</label>
-              <input 
-                type="text" 
-                value={user.name}
-                onChange={(e) => setUser({...user, name: e.target.value})}
-                className="w-full p-2.5 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg text-light-text-main dark:text-white focus:ring-primary focus:border-primary focus:outline-none"
+            <div>
+              <label className="font-bold text-light-text-secondary">{t('full_name')}</label>
+              <input
+                type="text"
+                required
+                value={form.name}
+                onChange={(e) => setForm({ ...form, name: e.target.value })}
+                className="w-full p-2.5 mt-1 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg"
               />
             </div>
-            <div className="space-y-1">
-              <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">{t('email_field')}</label>
-              <input 
-                type="email" 
-                value={user.email}
-                onChange={(e) => setUser({...user, email: e.target.value})}
-                className="w-full p-2.5 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg text-light-text-main dark:text-white focus:ring-primary focus:border-primary focus:outline-none"
+            <div>
+              <label className="font-bold text-light-text-secondary">{t('email_field')}</label>
+              <input
+                type="email"
+                required
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+                className="w-full p-2.5 mt-1 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg"
               />
             </div>
-            <div className="space-y-1">
-              <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">{t('phone_field')}</label>
-              <input 
-                type="text" 
-                value={user.phone}
-                onChange={(e) => setUser({...user, phone: e.target.value})}
-                className="w-full p-2.5 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg text-light-text-main dark:text-white focus:ring-primary focus:border-primary focus:outline-none"
+            <div>
+              <label className="font-bold text-light-text-secondary">{t('phone_field')}</label>
+              <input
+                type="text"
+                value={form.phone}
+                onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                className="w-full p-2.5 mt-1 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg"
               />
             </div>
           </div>
-          
-          <button 
-            onClick={() => alert("Personal details saved successfully!")}
-            className="w-full bg-primary text-white py-3 rounded-lg font-bold text-xs active:scale-95 transition-all shadow-md"
+          <button
+            type="submit"
+            disabled={saving}
+            className="w-full bg-primary text-white py-3 rounded-lg font-bold text-xs shadow-md disabled:bg-slate-400"
           >
-            {t('save_changes')}
+            {saving ? 'Сохранение...' : t('save_changes')}
           </button>
-        </section>
+        </form>
 
-        {/* Right Active Orders list */}
         <section className="lg:col-span-8 bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
-          <h3 className="font-manrope font-bold text-base text-light-text-main dark:text-white pb-3 border-b border-light-border/60 dark:border-dark-border/40">
+          <h3 className="font-manrope font-bold text-base pb-3 border-b border-light-border/60 dark:border-dark-border/40">
             {t('active_orders')}
           </h3>
 
-          <div className="space-y-4">
-            {orders.map((ord, idx) => (
-              <div 
-                key={idx} 
-                className="p-4 rounded-xl border border-light-border dark:border-dark-border flex flex-col md:flex-row justify-between md:items-center gap-4 text-xs hover:border-primary transition-all"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-bold text-sm text-light-text-main dark:text-white">{ord.num}</span>
-                    <span className="text-[10px] text-light-text-secondary dark:text-dark-text-secondary">{ord.date}</span>
+          {loadingOrders ? (
+            <div className="space-y-3">
+              <div className="h-16 rounded-xl shimmer-bg" />
+              <div className="h-16 rounded-xl shimmer-bg" />
+            </div>
+          ) : orders.length === 0 ? (
+            <div className="text-center py-10 text-xs text-light-text-secondary">
+              У вас пока нет заказов.
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {orders.map((ord) => (
+                <div
+                  key={ord.id}
+                  className="p-4 rounded-xl border border-light-border dark:border-dark-border flex flex-col md:flex-row justify-between md:items-center gap-4 text-xs"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-sm">#{ord.order_num}</span>
+                      <span className="text-[10px] text-light-text-secondary">
+                        {new Date(ord.created_at).toLocaleDateString('ru-RU')}
+                      </span>
+                    </div>
+                    <p className="text-light-text-secondary">
+                      {(ord.items || []).map((i) => `${i.product_name} ×${i.quantity}`).join(', ')}
+                    </p>
                   </div>
-                  <p className="text-light-text-secondary dark:text-dark-text-secondary opacity-85">{ord.items}</p>
+                  <div className="flex justify-between md:flex-col items-center md:items-end gap-2">
+                    <span className="font-bold text-primary text-sm">${Number(ord.total_amount).toFixed(2)}</span>
+                    <span className={`px-2.5 py-1 rounded-full font-bold text-[9px] uppercase ${STATUS_STYLE[ord.status] || ''}`}>
+                      {ord.status}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex justify-between md:flex-col items-center md:items-end gap-2">
-                  <span className="font-bold text-primary dark:text-dark-primary text-sm">{ord.total}</span>
-                  <span className={`px-2.5 py-1 rounded-full font-bold text-[9px] uppercase tracking-wider ${
-                    ord.status === 'Delivered' 
-                      ? 'bg-green-100 dark:bg-green-950/20 text-green-700' 
-                      : 'bg-primary/10 text-primary dark:text-dark-primary'
-                  }`}>
-                    {ord.status === 'Delivered' ? t('order_delivered') : t('order_transit')}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </section>
-
       </div>
-
     </div>
   );
 }

@@ -82,6 +82,7 @@ export default function Footer() {
             <li><Link to="/about" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_about')}</Link></li>
             <li><Link to="/delivery" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_delivery')}</Link></li>
             <li><Link to="/compare" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_compare')}</Link></li>
+            <li><Link to="/b2b" className="hover:text-primary dark:hover:text-dark-primary transition-colors">Мебель на заказ / B2B</Link></li>
             <li><Link to="/profile" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_vip')}</Link></li>
           </ul>
         </div>

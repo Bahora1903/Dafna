@@ -54,7 +54,7 @@ export default function ShowcaseCarousel() {
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
     };
-  }, [isHovered, currentSlide]);
+  }, [isHovered, currentSlide, slides.length]);
 
   const handleNext = () => {
     setCurrentSlide(prev => (prev + 1) % slides.length);

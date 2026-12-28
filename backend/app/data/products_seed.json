@@ -1,0 +1,894 @@
+[
+  {
+    "id": "nordic-armchair",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Dafna Premium",
+    "name": "Nordic Comfort Armchair",
+    "desc": "Textured Ash / Light Grey. A minimalist light gray fabric armchair with tapered wooden legs, ideal for modern interiors.",
+    "price": 499,
+    "rating": 4.9,
+    "reviewsCount": 124,
+    "inStock": true,
+    "image": "/images/nordic_armchair.jpg",
+    "colors": [
+      "Light Grey",
+      "Charcoal",
+      "Emerald Blue"
+    ],
+    "colorHex": [
+      "#D1D5DB",
+      "#4B5563",
+      "#1E3A8A"
+    ],
+    "specs": {
+      "dimensions": "85 x 80 x 90 cm",
+      "material": "Premium Linen, Ashwood Frame",
+      "filling": "High Density Orthopedic Foam",
+      "origin": "Dafna Premium",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Кресло Nordic Comfort",
+    "desc_ru": "Светло-серый текстиль и ножки из массива ясеня. Премиальный комфорт.",
+    "name_uz": "Skandinav Comfort Kreslo",
+    "desc_uz": "Och-kulrang teksturali mato va mustahkam yasen oyoqlar. Shinam dizayn.",
+    "name_en": "Nordic Comfort Armchair",
+    "desc_en": "Textured Ash / Light Grey. A minimalist fabric armchair with tapered wooden legs."
+  },
+  {
+    "id": "heritage-table",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Italy Design",
+    "name": "Heritage Oak Dining Table",
+    "desc": "Solid Oak / Walnut Stain. A luxury dark oak dining table with modern architectural legs, styled for contemporary dining spaces.",
+    "price": 1250,
+    "rating": 5,
+    "reviewsCount": 82,
+    "inStock": true,
+    "image": "/images/heritage_table.jpg",
+    "colors": [
+      "Walnut Oak",
+      "Natural Oak"
+    ],
+    "colorHex": [
+      "#4E3629",
+      "#D2B48C"
+    ],
+    "specs": {
+      "dimensions": "200 x 100 x 75 cm",
+      "material": "100% Solid European Oak Wood",
+      "filling": "N/A",
+      "origin": "Italy Design",
+      "warranty": "10 Years"
+    },
+    "name_ru": "Дубовый Стол Heritage",
+    "desc_ru": "Обеденный стол из массива темного дуба с архитектурными ножками.",
+    "name_uz": "Heritage Eman Stoli",
+    "desc_uz": "To'q eman va yong'oq bo'yog'i bilan ishlangan hashamatli ovqatlanish stoli.",
+    "name_en": "Heritage Oak Dining Table",
+    "desc_en": "Solid European Oak with modern architectural legs, styled for contemporary dining."
+  },
+  {
+    "id": "velvet-sofa",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Italy Design",
+    "name": "Nordic Velvet Azure Sofa",
+    "desc": "Bespoke Royal Blue Velvet. Features premium deep padding, ergonomic support cushions, and golden brass metal accents.",
+    "price": 1890,
+    "rating": 4.8,
+    "reviewsCount": 145,
+    "inStock": true,
+    "image": "/images/velvet_sofa.jpg",
+    "colors": [
+      "Azure Blue",
+      "Emerald Green",
+      "Royal Grey"
+    ],
+    "colorHex": [
+      "#005cab",
+      "#047857",
+      "#374151"
+    ],
+    "specs": {
+      "dimensions": "220 x 95 x 85 cm",
+      "material": "Premium Italian Velvet, Steel Frame",
+      "filling": "Memory Foam & Natural Duck Down",
+      "origin": "Italy Design",
+      "warranty": "7 Years"
+    },
+    "name_ru": "Синий Бархатный Диван",
+    "desc_ru": "Королевский бархат, глубокое наполнение из гусиного пуха и латунные вставки.",
+    "name_uz": "Moviy Baxmal Divan",
+    "desc_uz": "Qirollik baxmali, g'oz patidan ishlangan yumshoq o'rindiq va tilla aksentlar.",
+    "name_en": "Nordic Velvet Azure Sofa",
+    "desc_en": "Bespoke Royal Blue Velvet. Features premium deep duck down padding and brass legs."
+  },
+  {
+    "id": "minimalist-sideboard",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Italy Design",
+    "name": "Minimalist Oak Sideboard",
+    "desc": "Natural Solid Oak. Featuring clean handleless doors, three storage compartments, and elegant soft-closing drawer tracks.",
+    "price": 799,
+    "rating": 4.8,
+    "reviewsCount": 54,
+    "inStock": true,
+    "image": "/images/minimalist_sideboard.jpg",
+    "colors": [
+      "Natural Oak",
+      "Dark Walnut"
+    ],
+    "colorHex": [
+      "#D2B48C",
+      "#4E3629"
+    ],
+    "specs": {
+      "dimensions": "160 x 45 x 75 cm",
+      "material": "Solid Oak & Veneer Panelings",
+      "filling": "N/A",
+      "origin": "Italy Design",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Комод Minimalist Oak",
+    "desc_ru": "Натуральный цельный дуб, три отделения и плавные доводчики дверей.",
+    "name_uz": "Minimalist Eman Komod",
+    "desc_uz": "Tabiiy eman daraxti, eshiklari sekin yopiluvchi maxsus mexanizmli tortmalar.",
+    "name_en": "Minimalist Oak Sideboard",
+    "desc_en": "Solid oak doors, three compartments, and German soft-close door runners."
+  },
+  {
+    "id": "leather-recliner",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Dafna Premium",
+    "name": "Premium Leather Recliner",
+    "desc": "Chestnut Brown Napa Leather. An elegant swivel recliner featuring adjustable headrests, footstool sliders, and orthopedic supports.",
+    "price": 999,
+    "rating": 4.9,
+    "reviewsCount": 39,
+    "inStock": true,
+    "image": "/images/leather_recliner.jpg",
+    "colors": [
+      "Chestnut Brown",
+      "Carbon Black"
+    ],
+    "colorHex": [
+      "#78350F",
+      "#111827"
+    ],
+    "specs": {
+      "dimensions": "95 x 90 x 102 cm",
+      "material": "Napa Leather, Cast Iron Base",
+      "filling": "Molded Orthopedic Foam",
+      "origin": "Dafna Premium",
+      "warranty": "10 Years"
+    },
+    "name_ru": "Кожаное Кресло-Реклайнер",
+    "desc_ru": "Натуральная кожа Napa, регулируемый подголовник и крутящаяся опора.",
+    "name_uz": "Charm Reklayner Kreslo",
+    "desc_uz": "Napa tabiiy charmi, bosh qismi sozlanuvchi va aylanuvchi temir tayanch.",
+    "name_en": "Premium Leather Recliner",
+    "desc_en": "Genuine Napa leather, 360-degree swivel, dynamic headrest, and matching footstool."
+  },
+  {
+    "id": "lounge-chair",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Italy Design",
+    "name": "Elegant Accent Lounge Chair",
+    "desc": "Bespoke Mustard Velvet. Dynamic curved shell contours, gold metal frame structures, and lumbar support pillows.",
+    "price": 380,
+    "rating": 4.7,
+    "reviewsCount": 63,
+    "inStock": true,
+    "image": "/images/lounge_chair.jpg",
+    "colors": [
+      "Mustard Gold",
+      "Teal Green",
+      "Soft Pink"
+    ],
+    "colorHex": [
+      "#F59E0B",
+      "#0D9488",
+      "#EC4899"
+    ],
+    "specs": {
+      "dimensions": "78 x 75 x 82 cm",
+      "material": "Velveteen Upholstery, Golden Electroplated Legs",
+      "filling": "Medium Density Support Sponge",
+      "origin": "Italy Design",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Лаунж Кресло Velvet Gold",
+    "desc_ru": "Золотой металлический каркас и мягкая бархатная обивка цвета горчицы.",
+    "name_uz": "Lounge Velvet Oltin Kreslo",
+    "desc_uz": "Oltin suvi yuritilgan oyoqlar va sarg'ish rangli baxmal qoplamasi.",
+    "name_en": "Accent Lounge Chair Velvet",
+    "desc_en": "Curved contemporary shell layout, gold electroplated steel base, and mustard velvet."
+  },
+  {
+    "id": "kids-bookshelf",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Dafna Premium",
+    "name": "Playroom Toy Storage Rack",
+    "desc": "Soft Eco-Birch. Child-safe low-height bookshelves, rounded corners, and removable canvas storage bins.",
+    "price": 199,
+    "rating": 4.9,
+    "reviewsCount": 42,
+    "inStock": true,
+    "image": "/images/kids_bookshelf.jpg",
+    "colors": [
+      "Natural Birch",
+      "Pastel Rainbow"
+    ],
+    "colorHex": [
+      "#F9F6F0",
+      "#F472B6"
+    ],
+    "specs": {
+      "dimensions": "100 x 30 x 85 cm",
+      "material": "E0 Grade Birch Plywood & Cotton Bins",
+      "filling": "N/A",
+      "origin": "Dafna Premium",
+      "warranty": "2 Years"
+    },
+    "name_ru": "Детский Стеллаж для Игрушек",
+    "desc_ru": "Экологическая береза, скругленные углы и тканевые корзины в комплекте.",
+    "name_uz": "Bolalar O'yinchoq Javoni",
+    "desc_uz": "Ekologik toza qayin daraxti, yumaloq burchaklar va matoli savatlar jamlangan.",
+    "name_en": "Playroom Toy Storage Shelves",
+    "desc_en": "Soft natural birch, safe rounded corners, and removable cotton storage bins."
+  },
+  {
+    "id": "nowy-lounge-sofa",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "Nowy Styl",
+    "name": "Nowy Styl Compact Office Sofa",
+    "desc": "High Durability Eco-Leather. Sleek 2-seater waiting lounge sofa designed for executive lobbies and modern homes.",
+    "price": 950,
+    "rating": 4.8,
+    "reviewsCount": 46,
+    "inStock": true,
+    "image": "/images/nowy_lounge_sofa.jpg",
+    "colors": [
+      "Cognac Leather",
+      "Midnight Black"
+    ],
+    "colorHex": [
+      "#B45309",
+      "#111827"
+    ],
+    "specs": {
+      "dimensions": "160 x 85 x 80 cm",
+      "material": "Premium Eco-Leather & Chrome Base",
+      "filling": "High Resilient Molded Foam",
+      "origin": "Nowy Styl",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Офисный Диван Nowy Styl",
+    "desc_ru": "Компактный 2-местный диван из эко-кожи для зоны ожидания.",
+    "name_uz": "Nowy Styl Ofis Divani",
+    "desc_uz": "Kutish zali uchun eko-charmdan ishlangan ixcham 2 kishilik divan.",
+    "name_en": "Nowy Styl Lounge Sofa",
+    "desc_en": "Sleek 2-seater waiting lounge sofa in premium eco-leather."
+  },
+  {
+    "id": "aiko-accent-chair",
+    "category": "Living Room",
+    "categoryKey": "living_room",
+    "brand": "AIKO",
+    "name": "AIKO Rattan Accent Chair",
+    "desc": "Natural Rattan & Woven Seagrass. Bohemian-style accent armchair with plush removable cushion and arched backrest.",
+    "price": 320,
+    "rating": 4.7,
+    "reviewsCount": 58,
+    "inStock": true,
+    "image": "/images/aiko_accent_chair.jpg",
+    "colors": [
+      "Natural Rattan",
+      "Painted White"
+    ],
+    "colorHex": [
+      "#D97706",
+      "#FFFFFF"
+    ],
+    "specs": {
+      "dimensions": "75 x 70 x 88 cm",
+      "material": "Hand-woven Rattan, Steel Inner Frame",
+      "filling": "Cotton-wrapped Cushion",
+      "origin": "AIKO",
+      "warranty": "2 Years"
+    },
+    "name_ru": "Кресло-Акцент AIKO Rattan",
+    "desc_ru": "Плетёное кресло из ротанга с мягкой съёмной подушкой.",
+    "name_uz": "AIKO Rattan Aksent Kreslo",
+    "desc_uz": "Qo'lda to'qilgan rattan kreslo, yumshoq olinadigan yostiqli.",
+    "name_en": "AIKO Rattan Accent Chair",
+    "desc_en": "Hand-woven rattan armchair with plush removable cushion."
+  },
+  {
+    "id": "luxury-bed",
+    "category": "Bedroom",
+    "categoryKey": "bedroom",
+    "brand": "Dafna Premium",
+    "name": "Sovereign Upholstered Bed",
+    "desc": "King size upholstered bed featuring a tall headboard in rich fabric, double-padded wingbacks, and integrated storage drawers.",
+    "price": 1590,
+    "rating": 4.9,
+    "reviewsCount": 68,
+    "inStock": true,
+    "image": "/images/luxury_bed.jpg",
+    "colors": [
+      "Platinum Grey",
+      "Oatmeal Beige",
+      "Deep Blue"
+    ],
+    "colorHex": [
+      "#9CA3AF",
+      "#F5F5DC",
+      "#1E3A8A"
+    ],
+    "specs": {
+      "dimensions": "210 x 195 x 135 cm",
+      "material": "Linen-Blend Fabric, Hardwood Slats",
+      "filling": "Soft Foam Padding",
+      "origin": "Dafna Premium",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Кровать Sovereign Velvet",
+    "desc_ru": "Размер King. Мягкое стеганое изголовье и встроенные ящики для белья.",
+    "name_uz": "Sovereign Velvet Yotoq",
+    "desc_uz": "King o'lchami. Yumshoq chiziqli bosh qismi va ichki choyshab tortmalari.",
+    "name_en": "Sovereign Upholstered Bed",
+    "desc_en": "King size upholstered bed featuring a tall headboard and built-in linen storage drawers."
+  },
+  {
+    "id": "nightstand-set",
+    "category": "Bedroom",
+    "categoryKey": "bedroom",
+    "brand": "Dafna Premium",
+    "name": "Floating Oak Nightstands",
+    "desc": "Set of 2. Wall-mounted compact nightstands featuring soft-close drawers and integrated wire grommets.",
+    "price": 250,
+    "rating": 4.8,
+    "reviewsCount": 29,
+    "inStock": true,
+    "image": "/images/nightstand_set.jpg",
+    "colors": [
+      "Natural Timber",
+      "Matt Black Oak"
+    ],
+    "colorHex": [
+      "#D2B48C",
+      "#1F2937"
+    ],
+    "specs": {
+      "dimensions": "45 x 35 x 18 cm",
+      "material": "Solid White Oak Blocks",
+      "filling": "N/A",
+      "origin": "Dafna Premium",
+      "warranty": "2 Years"
+    },
+    "name_ru": "Парящие Тумбы (Комплект)",
+    "desc_ru": "Настенные прикроватные тумбы из цельного дуба. В комплекте 2 штуки.",
+    "name_uz": "Devorga O'rnatiladigan Tumba",
+    "desc_uz": "Eman daraxtidan ishlangan osma prikrovat tumbasi. To'plamda 2 dona.",
+    "name_en": "Floating Oak Nightstands (Set)",
+    "desc_en": "Wall-mounted nightstands made of solid oak blocks. Set of 2 items."
+  },
+  {
+    "id": "bedroom-wardrobe",
+    "category": "Bedroom",
+    "categoryKey": "bedroom",
+    "brand": "Italy Design",
+    "name": "Italy Design Luxury Wardrobe",
+    "desc": "Mirrored Sliding Doors. Italian modular wardrobe with LED interior lighting and soft-closing hanging rails.",
+    "price": 1750,
+    "rating": 5,
+    "reviewsCount": 52,
+    "inStock": true,
+    "image": "/images/bedroom_wardrobe.jpg",
+    "colors": [
+      "Smoked Mirror & Oak",
+      "White Gloss"
+    ],
+    "colorHex": [
+      "#4B5563",
+      "#FFFFFF"
+    ],
+    "specs": {
+      "dimensions": "240 x 65 x 220 cm",
+      "material": "Italian MDF Panels & Tinted Glass",
+      "filling": "N/A",
+      "origin": "Italy Design",
+      "warranty": "10 Years"
+    },
+    "name_ru": "Зеркальный Шкаф Italy Design",
+    "desc_ru": "Итальянский шкаф-купе с зеркальными дверями и LED подсветкой.",
+    "name_uz": "Italy Design Oyna Shkafi",
+    "desc_uz": "LED yoritgichli va shisha eshikli italyan shkafi.",
+    "name_en": "Italy Design Luxury Wardrobe",
+    "desc_en": "Italian modular sliding wardrobe with LED interior lighting."
+  },
+  {
+    "id": "aiko-bedroom-vanity",
+    "category": "Bedroom",
+    "categoryKey": "bedroom",
+    "brand": "AIKO",
+    "name": "AIKO Wooden Dressing Table",
+    "desc": "Nordic Minimalist Vanity. Solid birch dressing table with round illuminated mirror and plush velvet stool.",
+    "price": 520,
+    "rating": 4.7,
+    "reviewsCount": 34,
+    "inStock": true,
+    "image": "/images/aiko_bedroom_vanity.jpg",
+    "colors": [
+      "Natural Birch",
+      "Dusty Rose"
+    ],
+    "colorHex": [
+      "#E3DAC9",
+      "#F472B6"
+    ],
+    "specs": {
+      "dimensions": "100 x 45 x 135 cm",
+      "material": "Birch Timber & Smart LED Glass",
+      "filling": "High Density Cushion Stool",
+      "origin": "AIKO",
+      "warranty": "3 Years"
+    },
+    "name_ru": "Туалетный Столик AIKO",
+    "desc_ru": "Столик из массива березы с подсветкой и мягким пуфом.",
+    "name_uz": "AIKO Pardoz Stoli",
+    "desc_uz": "Qayin daraxtidan ishlangan yoritgichli oyna va pufli stol.",
+    "name_en": "AIKO Wooden Vanity Table",
+    "desc_en": "Birch wood vanity dressing table with LED mirror and stool."
+  },
+  {
+    "id": "nowy-bedroom-desk",
+    "category": "Bedroom",
+    "categoryKey": "bedroom",
+    "brand": "Nowy Styl",
+    "name": "Nowy Styl Bedroom Writing Desk",
+    "desc": "Compact Home Study Desk. Space-saving desk with integrated bookshelf, soft-close drawer, and cable port.",
+    "price": 460,
+    "rating": 4.8,
+    "reviewsCount": 31,
+    "inStock": true,
+    "image": "/images/nowy_bedroom_desk.jpg",
+    "colors": [
+      "White & Oak",
+      "Pure White"
+    ],
+    "colorHex": [
+      "#D2B48C",
+      "#FFFFFF"
+    ],
+    "specs": {
+      "dimensions": "120 x 55 x 75 cm",
+      "material": "MDF, Solid Oak Trim",
+      "filling": "N/A",
+      "origin": "Nowy Styl",
+      "warranty": "3 Years"
+    },
+    "name_ru": "Nowy Styl Письменный Стол (Спальня)",
+    "desc_ru": "Компактный рабочий стол со встроенной полкой и выдвижным ящиком.",
+    "name_uz": "Nowy Styl Yotoqxona Stoli",
+    "desc_uz": "Javonli va tortmali ixcham uy-ish stoli.",
+    "name_en": "Nowy Styl Bedroom Desk",
+    "desc_en": "Space-saving home study desk with integrated bookshelf and soft-close drawer."
+  },
+  {
+    "id": "ergonomic-chair",
+    "category": "Office",
+    "categoryKey": "office",
+    "brand": "Nowy Styl",
+    "name": "Aero Ergonomic Office Chair",
+    "desc": "High-back office mesh chair with 3D armrests, dynamic lumbar support, and smooth castors for executive comfort.",
+    "price": 349,
+    "rating": 4.7,
+    "reviewsCount": 96,
+    "inStock": true,
+    "image": "/images/ergonomic_chair.jpg",
+    "colors": [
+      "Black",
+      "White Mesh"
+    ],
+    "colorHex": [
+      "#000000",
+      "#E5E7EB"
+    ],
+    "specs": {
+      "dimensions": "65 x 65 x 115-125 cm",
+      "material": "Breathable Mesh, Polymer Frame, Steel Gaslift",
+      "filling": "High Resilience Foam Pad",
+      "origin": "Nowy Styl",
+      "warranty": "3 Years"
+    },
+    "name_ru": "Кресло Aero Ergonomic",
+    "desc_ru": "Сетчатое офисное кресло премиум класса с анатомической поддержкой спины.",
+    "name_uz": "Aero Ergonomik Ofis Stuli",
+    "desc_uz": "Premium anatomik bel tayanchi va 3D tirsaklikka ega setkali ofis stuli.",
+    "name_en": "Aero Ergonomic Office Chair",
+    "desc_en": "High-back mesh office chair with 3D armrests and active lumbar spinal support."
+  },
+  {
+    "id": "wooden-bookshelf",
+    "category": "Office",
+    "categoryKey": "office",
+    "brand": "AIKO",
+    "name": "Scandinavian Timber Bookshelf",
+    "desc": "Minimalist Birch Wood. Clean modular bookshelves featuring adjustable partitions and steel anchor brackets.",
+    "price": 450,
+    "rating": 4.8,
+    "reviewsCount": 47,
+    "inStock": true,
+    "image": "/images/wooden_bookshelf.jpg",
+    "colors": [
+      "Natural Birch",
+      "Matt Charcoal"
+    ],
+    "colorHex": [
+      "#E3DAC9",
+      "#1F2937"
+    ],
+    "specs": {
+      "dimensions": "120 x 30 x 180 cm",
+      "material": "Birch Blockboard, Metallic Supports",
+      "filling": "N/A",
+      "origin": "AIKO",
+      "warranty": "3 Years"
+    },
+    "name_ru": "Скандинавский Стеллаж",
+    "desc_ru": "Модульная конструкция из ясеня с регулируемой высотой полок.",
+    "name_uz": "Skandinavcha Kitob Javoni",
+    "desc_uz": "Yashil va yasen yog'ochidan modulli, balandligi sozlanuvchan kitob javoni.",
+    "name_en": "Scandinavian Birch Bookshelf",
+    "desc_en": "Adjustable modular shelving blocks made of natural birch timber."
+  },
+  {
+    "id": "conference-table",
+    "category": "Office",
+    "categoryKey": "office",
+    "brand": "Nowy Styl",
+    "name": "Executive Conference Table",
+    "desc": "Wenge Timber Veneer. A massive executive meeting table with central built-in power strip modules and sleek steel base framing.",
+    "price": 1550,
+    "rating": 4.8,
+    "reviewsCount": 19,
+    "inStock": true,
+    "image": "/images/conference_table.jpg",
+    "colors": [
+      "Dark Wenge",
+      "White Melamine"
+    ],
+    "colorHex": [
+      "#271C19",
+      "#FFFFFF"
+    ],
+    "specs": {
+      "dimensions": "320 x 120 x 75 cm",
+      "material": "Wenge Veneer, Steel Hollow Sections",
+      "filling": "N/A",
+      "origin": "Nowy Styl",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Стол для Переговоров Wenge",
+    "desc_ru": "Массивный стол длиной 3.2м с проводами и люками для розеток.",
+    "name_uz": "Majlislar Uchun Wenge Stoli",
+    "desc_uz": "3.2 metr uzunlikdagi stol. Rozetka va simlar uchun maxsus lyuklari bilan.",
+    "name_en": "Executive Conference Table",
+    "desc_en": "Massive 3.2m wenge veneer table with central flip-top sockets and cable management."
+  },
+  {
+    "id": "nowy-desk",
+    "category": "Office",
+    "categoryKey": "office",
+    "brand": "Nowy Styl",
+    "name": "Nowy Styl Executive Writing Desk",
+    "desc": "Ergonomic Timber Desk. Premium office desk with integrated cable channels, soft leather pad, and aluminum legs.",
+    "price": 890,
+    "rating": 4.9,
+    "reviewsCount": 38,
+    "inStock": true,
+    "image": "/images/nowy_desk.jpg",
+    "colors": [
+      "Oak & Black Steel",
+      "Walnut & Silver"
+    ],
+    "colorHex": [
+      "#D2B48C",
+      "#4E3629"
+    ],
+    "specs": {
+      "dimensions": "160 x 80 x 75 cm",
+      "material": "Solid Oak Top, Anodized Aluminum Base",
+      "filling": "N/A",
+      "origin": "Nowy Styl",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Письменный Стол Nowy Styl",
+    "desc_ru": "Эргономичный кабинетный стол из дуба с кабель-каналами.",
+    "name_uz": "Nowy Styl Yozuv Stoli",
+    "desc_uz": "Eman daraxtidan ishlangan kabel kanalli kabinet stoli.",
+    "name_en": "Nowy Styl Executive Desk",
+    "desc_en": "Ergonomic oak office desk with integrated cable management channels."
+  },
+  {
+    "id": "dafna-office-chair",
+    "category": "Office",
+    "categoryKey": "office",
+    "brand": "Dafna Premium",
+    "name": "Dafna Premium Director Chair",
+    "desc": "Full-Grain Leather Executive Chair. High-back reclining director chair with memory foam lumbar and brushed steel base.",
+    "price": 780,
+    "rating": 4.9,
+    "reviewsCount": 55,
+    "inStock": true,
+    "image": "/images/dafna_office_chair.jpg",
+    "colors": [
+      "Cognac Brown",
+      "Midnight Black"
+    ],
+    "colorHex": [
+      "#78350F",
+      "#111827"
+    ],
+    "specs": {
+      "dimensions": "68 x 68 x 120-130 cm",
+      "material": "Full-Grain Leather, Chrome Steel Base",
+      "filling": "Memory Foam",
+      "origin": "Dafna Premium",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Директорское Кресло Dafna Premium",
+    "desc_ru": "Кожаное кресло с подголовником, функцией качания и хромированной базой.",
+    "name_uz": "Dafna Premium Direktor Kreslo",
+    "desc_uz": "Charm qoplamali, xrom asosli, belni qo'llab-quvvatlovchi boshqaruvchi kreslo.",
+    "name_en": "Dafna Premium Director Chair",
+    "desc_en": "Full-grain leather executive chair with memory foam lumbar and chrome base."
+  },
+  {
+    "id": "italy-office-shelf",
+    "category": "Office",
+    "categoryKey": "office",
+    "brand": "Italy Design",
+    "name": "Italy Design Open Office Shelving",
+    "desc": "Italian Steel & Glass Shelving. Modular open shelving unit with tempered glass panels and powder-coated steel frame.",
+    "price": 670,
+    "rating": 4.8,
+    "reviewsCount": 29,
+    "inStock": true,
+    "image": "/images/italy_office_shelf.jpg",
+    "colors": [
+      "Black Steel & Clear Glass",
+      "Gold & Smoke Glass"
+    ],
+    "colorHex": [
+      "#111827",
+      "#B45309"
+    ],
+    "specs": {
+      "dimensions": "100 x 35 x 200 cm",
+      "material": "Powder-Coated Steel, Tempered Glass",
+      "filling": "N/A",
+      "origin": "Italy Design",
+      "warranty": "7 Years"
+    },
+    "name_ru": "Стеллаж Italy Design (Стекло/Сталь)",
+    "desc_ru": "Открытый модульный стеллаж из стекла и стали итальянского дизайна.",
+    "name_uz": "Italy Design Shisha Javon",
+    "desc_uz": "Po'lat va shishadan italyan dizaynidagi ochiq modulli javon.",
+    "name_en": "Italy Design Glass & Steel Shelving",
+    "desc_en": "Modular open office shelving with tempered glass and powder-coated steel frame."
+  },
+  {
+    "id": "outdoor-set",
+    "category": "Outdoor",
+    "categoryKey": "outdoor",
+    "brand": "AIKO",
+    "name": "AIKO Rattan Lounge Set",
+    "desc": "Weatherproof synthetic rattan garden seating including a 3-seater sofa, two armchairs, and a tempered glass coffee table.",
+    "price": 2450,
+    "rating": 4.6,
+    "reviewsCount": 41,
+    "inStock": true,
+    "image": "/images/outdoor_set.jpg",
+    "colors": [
+      "Rattan Brown",
+      "Rattan Grey"
+    ],
+    "colorHex": [
+      "#7C2D12",
+      "#4B5563"
+    ],
+    "specs": {
+      "dimensions": "Sofa: 180x80x75cm; Table: 90x60x45cm",
+      "material": "Handwoven PE Rattan, Powder Coated Steel Frame",
+      "filling": "Waterproof Polyester Cushions",
+      "origin": "AIKO",
+      "warranty": "2 Years"
+    },
+    "name_ru": "Садовая Мебель AIKO",
+    "desc_ru": "Всепогодный ротанг: 3-местный диван, 2 кресла и кофейный столик.",
+    "name_uz": "AIKO Rattan Bog' To'plami",
+    "desc_uz": "Ob-havoga bardoshli sun'iy rattan: 3 kishilik divan, 2 kreslo va stol.",
+    "name_en": "AIKO Rattan Lounge Set",
+    "desc_en": "Weatherproof synthetic rattan seating including a 3-seater, two armchairs, and table."
+  },
+  {
+    "id": "garden-lounger",
+    "category": "Outdoor",
+    "categoryKey": "outdoor",
+    "brand": "AIKO",
+    "name": "Teak Wood Garden Lounger",
+    "desc": "Weatherproof Grade-A Teak. Reclining outdoor lounger with wheels, pull-out tray tables, and UV-resistant cushions.",
+    "price": 320,
+    "rating": 4.7,
+    "reviewsCount": 31,
+    "inStock": true,
+    "image": "/images/garden_lounger.jpg",
+    "colors": [
+      "Teak Wood Golden",
+      "Bleached Grey"
+    ],
+    "colorHex": [
+      "#D97706",
+      "#9CA3AF"
+    ],
+    "specs": {
+      "dimensions": "200 x 65 x 35 cm",
+      "material": "Premium Burmese Teak Timber",
+      "filling": "UV-Mesh Cushions",
+      "origin": "AIKO",
+      "warranty": "3 Years"
+    },
+    "name_ru": "Шезлонг Teak Premium",
+    "desc_ru": "Выполнен из бирманского тика высшего класса. Устойчив к дождю и солнцу.",
+    "name_uz": "Teak Premium Shezlong",
+    "desc_uz": "Birma tik daraxtidan yasalgan. Quyosh va yomg'irga mutlaqo bardoshli.",
+    "name_en": "Teak Garden Lounger",
+    "desc_en": "Burmese teak wood framing, multiple recline settings, and UV-resistant cushions."
+  },
+  {
+    "id": "aiko-patio-table",
+    "category": "Outdoor",
+    "categoryKey": "outdoor",
+    "brand": "AIKO",
+    "name": "AIKO Outdoor Dining Set",
+    "desc": "Weatherproof Aluminum & Teak. 6-seater outdoor dining table with water-repellent cushioned armchairs.",
+    "price": 1290,
+    "rating": 4.8,
+    "reviewsCount": 27,
+    "inStock": true,
+    "image": "/images/aiko_outdoor_dining_set.png",
+    "colors": [
+      "Teak & Charcoal",
+      "Bleached Teak"
+    ],
+    "colorHex": [
+      "#D97706",
+      "#374151"
+    ],
+    "specs": {
+      "dimensions": "180 x 90 x 75 cm",
+      "material": "Burmese Teak & Powder-Coated Aluminum",
+      "filling": "Quick-Dry Foam",
+      "origin": "AIKO",
+      "warranty": "3 Years"
+    },
+    "name_ru": "Обеденный Комплект AIKO",
+    "desc_ru": "Всепогодный обеденный стол из тика и алюминия на 6 персон.",
+    "name_uz": "AIKO Hovli Ovqatlanish To'plami",
+    "desc_uz": "6 kishilik alyumin va tik daraxtidan tayyorlangan stol to'plami.",
+    "name_en": "AIKO Outdoor Patio Set",
+    "desc_en": "Weatherproof teak and aluminum 6-seater outdoor dining table set."
+  },
+  {
+    "id": "dafna-outdoor-bench",
+    "category": "Outdoor",
+    "categoryKey": "outdoor",
+    "brand": "Dafna Premium",
+    "name": "Dafna Premium Garden Bench",
+    "desc": "Weatherproof Solid Oak & Steel. Heavy-duty garden bench with ergonomic backrest and anti-rust coating.",
+    "price": 420,
+    "rating": 4.9,
+    "reviewsCount": 22,
+    "inStock": true,
+    "image": "/images/dafna_garden_bench.png",
+    "colors": [
+      "Teak Oak & Black",
+      "Natural Oak"
+    ],
+    "colorHex": [
+      "#78350F",
+      "#D2B48C"
+    ],
+    "specs": {
+      "dimensions": "150 x 60 x 85 cm",
+      "material": "Oak Timber Slats & Steel Frame",
+      "filling": "N/A",
+      "origin": "Dafna Premium",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Садовая Скамейка Dafna Premium",
+    "desc_ru": "Скамейка из массива дуба и стали с антикоррозийным покрытием.",
+    "name_uz": "Dafna Premium Bog' Skameykasi",
+    "desc_uz": "Zangga chidamli eman va po'latdan yasalgan mustahkam skameyka.",
+    "name_en": "Dafna Premium Garden Bench",
+    "desc_en": "Weatherproof solid oak and steel frame garden bench."
+  },
+  {
+    "id": "nowy-outdoor-chair",
+    "category": "Outdoor",
+    "categoryKey": "outdoor",
+    "brand": "Nowy Styl",
+    "name": "Nowy Styl Folding Patio Chair",
+    "desc": "Lightweight Aluminum & Textilene. Foldable stackable outdoor chair for terraces, gardens and event spaces.",
+    "price": 189,
+    "rating": 4.6,
+    "reviewsCount": 44,
+    "inStock": true,
+    "image": "/images/nowy_outdoor_chair.jpg",
+    "colors": [
+      "Anthracite",
+      "White"
+    ],
+    "colorHex": [
+      "#374151",
+      "#FFFFFF"
+    ],
+    "specs": {
+      "dimensions": "55 x 65 x 85 cm",
+      "material": "Powder-Coated Aluminum, UV-Resistant Textilene",
+      "filling": "N/A",
+      "origin": "Nowy Styl",
+      "warranty": "2 Years"
+    },
+    "name_ru": "Складное Кресло Nowy Styl",
+    "desc_ru": "Лёгкое складное кресло из алюминия для террас и мероприятий.",
+    "name_uz": "Nowy Styl Bukiluvchan Kreslo",
+    "desc_uz": "Terrasa va tadbirlar uchun yengil alyuminiy bukiluvchan kreslo.",
+    "name_en": "Nowy Styl Folding Patio Chair",
+    "desc_en": "Lightweight foldable aluminum chair for terraces and outdoor events."
+  },
+  {
+    "id": "italy-outdoor-sofa",
+    "category": "Outdoor",
+    "categoryKey": "outdoor",
+    "brand": "Italy Design",
+    "name": "Italy Design Outdoor Modular Sofa",
+    "desc": "Premium All-Weather Fabric. Modular outdoor corner sofa with deep seating, rain-resistant cushions, and powder-coated aluminum frame.",
+    "price": 1980,
+    "rating": 4.9,
+    "reviewsCount": 18,
+    "inStock": true,
+    "image": "/images/italy_outdoor_sofa.jpg",
+    "colors": [
+      "Charcoal Grey",
+      "Sand Beige"
+    ],
+    "colorHex": [
+      "#374151",
+      "#F5DEB3"
+    ],
+    "specs": {
+      "dimensions": "280 x 280 x 70 cm (corner config)",
+      "material": "Olefin Outdoor Fabric, Aluminum Frame",
+      "filling": "Quick-Dry High-Density Foam",
+      "origin": "Italy Design",
+      "warranty": "5 Years"
+    },
+    "name_ru": "Угловой Диван Italy Design (Улица)",
+    "desc_ru": "Модульный угловой диван с водостойкими подушками для сада.",
+    "name_uz": "Italy Design Burchak Divani (Ko'cha)",
+    "desc_uz": "Suvga chidamli yostiqli modulli burchak divani — bog' uchun.",
+    "name_en": "Italy Design Outdoor Corner Sofa",
+    "desc_en": "All-weather modular corner sofa with rain-resistant cushions for garden use."
+  }
+]

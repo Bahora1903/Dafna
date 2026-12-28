@@ -1,11 +1,9 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useLanguage } from '../context/LanguageContext';
 import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
 
 export default function MobileNavBar() {
-  const { t } = useLanguage();
   const location = useLocation();
   const { cartCount } = useCart();
   const { favorites } = useFavorites();
