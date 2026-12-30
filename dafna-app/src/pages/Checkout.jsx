@@ -6,6 +6,16 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../context/ToastContext';
+import { translateCity } from '../utils/i18nHelpers';
+
+const CITY_OPTIONS = [
+  'Tashkent City',
+  'Samarkand Region',
+  'Bukhara Region',
+  'Andijan Region',
+  'Fergana Region',
+  'Namangan Region',
+];
 
 export default function Checkout() {
   const { t } = useLanguage();
@@ -41,6 +51,18 @@ export default function Checkout() {
   const [submitError, setSubmitError] = useState('');
 
   useEffect(() => {
+    if (!user) return;
+    const parts = (user.name || '').trim().split(/\s+/);
+    setFormData((prev) => ({
+      ...prev,
+      firstName: prev.firstName || parts[0] || '',
+      lastName: prev.lastName || parts.slice(1).join(' ') || '',
+      phone: prev.phone || user.phone || '',
+      email: prev.email || user.email || '',
+    }));
+  }, [user]);
+
+  useEffect(() => {
     commerceApi
       .pickupPoints()
       .then((pts) => {
@@ -67,12 +89,12 @@ export default function Checkout() {
         setAppliedPromoCode(res.code);
         setAppliedPromo(`${res.code} (${res.discount_percent}%)`);
         setPromoCode('');
-        showToast(res.message, 'success');
+        showToast(t('promo_applied', { code: res.code, percent: res.discount_percent }), 'success');
       } else {
-        showToast(res.message || 'Неверный промокод', 'warning');
+        showToast(t('promo_invalid'), 'warning');
       }
     } catch (err) {
-      showToast(err.message || 'Ошибка проверки промокода', 'error');
+      showToast(err.message || t('err_promo'), 'error');
     }
   };
 
@@ -86,7 +108,7 @@ export default function Checkout() {
     setSubmitError('');
 
     if (user?.role !== 'user') {
-      const msg = 'Оформление заказа доступно только покупателям с ролью user.';
+      const msg = t('err_checkout_user_only');
       setSubmitError(msg);
       showToast(msg, 'warning');
       return;
@@ -102,11 +124,11 @@ export default function Checkout() {
         !formData.house ||
         !formData.apartment
       ) {
-        setSubmitError('Пожалуйста, заполните все обязательные поля адреса.');
+        setSubmitError(t('err_checkout_address_fields'));
         return;
       }
     } else if (!formData.firstName || !formData.lastName || !formData.phone || !formData.email) {
-      setSubmitError('Пожалуйста, заполните контактные данные.');
+      setSubmitError(t('err_checkout_contact_fields'));
       return;
     }
 
@@ -140,32 +162,23 @@ export default function Checkout() {
         shippingMethod === 'pickup'
           ? pickupPoint
           : [
-              formData.city,
+              translateCity(formData.city, t),
               formData.street,
-              formData.house ? `Дом ${formData.house}` : '',
-              formData.apartment ? `кв. ${formData.apartment}` : '',
+              formData.house ? t('address_house_short', { house: formData.house }) : '',
+              formData.apartment ? t('address_apt_short', { apt: formData.apartment }) : '',
             ]
               .filter(Boolean)
               .join(', ');
 
-      const deliveryTime =
-        shippingMethod === 'pickup'
-          ? 'Pickup Today'
-          : shippingMethod === 'express'
-          ? '1 Day'
-          : shippingMethod === 'regional'
-          ? '2-3 Days'
-          : 'Within 3 Days';
-
       await clearCart();
-      showToast(`Заказ #${order.order_num} успешно оформлен!`, 'success');
+      showToast(t('order_created_toast', { orderNum: order.order_num }), 'success');
       navigate(
         `/confirmed?orderId=${encodeURIComponent(order.order_num)}&name=${encodeURIComponent(
           order.first_name
-        )}&address=${encodeURIComponent(fullAddress)}&shipping=${encodeURIComponent(deliveryTime)}`
+        )}&address=${encodeURIComponent(fullAddress)}&method=${encodeURIComponent(shippingMethod)}`
       );
     } catch (err) {
-      const errText = err.message || 'Ошибка при оформлении заказа';
+      const errText = err.message || t('err_checkout_submit');
       setSubmitError(errText);
       showToast(errText, 'error');
     } finally {
@@ -175,7 +188,7 @@ export default function Checkout() {
 
   return (
     <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-10">
-      <div className="flex gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-8">
+      <div className="flex flex-wrap gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-6 sm:mb-8">
         <Link to="/" className="hover:text-primary">{t('home_link')}</Link>
         <span>/</span>
         <span className="font-bold text-primary dark:text-dark-primary">{t('checkout_title')}</span>
@@ -197,9 +210,9 @@ export default function Checkout() {
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <form onSubmit={handleCheckoutSubmit} className="lg:col-span-7 space-y-8">
-            <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
+            <div className="bg-white dark:bg-dark-card p-4 sm:p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
               <h3 className="font-manrope font-bold text-base pb-3 border-b border-light-border/60 dark:border-dark-border/40 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">1</span>
+                <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">1</span>
                 {t('contact_info')}
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
@@ -246,9 +259,9 @@ export default function Checkout() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
+            <div className="bg-white dark:bg-dark-card p-4 sm:p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
               <h3 className="font-manrope font-bold text-base pb-3 border-b border-light-border/60 dark:border-dark-border/40 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">2</span>
+                <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">2</span>
                 {t('delivery_method')}
               </h3>
 
@@ -261,7 +274,7 @@ export default function Checkout() {
                 ].map((method) => (
                   <label
                     key={method.id}
-                    className={`flex items-start gap-4 p-4 rounded-xl border-2 cursor-pointer transition-all ${
+                    className={`flex items-start gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border-2 cursor-pointer transition-all ${
                       shippingMethod === method.id
                         ? 'border-primary bg-primary/5'
                         : 'border-light-border dark:border-dark-border'
@@ -275,7 +288,7 @@ export default function Checkout() {
                       className="mt-1"
                     />
                     <div className="flex-1 text-xs">
-                      <div className="flex justify-between font-bold mb-1">
+                      <div className="flex flex-wrap justify-between gap-2 font-bold mb-1">
                         <span>{method.title}</span>
                         <span className="text-primary">{method.price === 0 ? t('free_shipping') : `$${method.price}`}</span>
                       </div>
@@ -315,12 +328,11 @@ export default function Checkout() {
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                           className="w-full p-3 mt-1 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg"
                         >
-                          <option value="Tashkent City">Tashkent City</option>
-                          <option value="Samarkand Region">Samarkand Region</option>
-                          <option value="Bukhara Region">Bukhara Region</option>
-                          <option value="Andijan Region">Andijan Region</option>
-                          <option value="Fergana Region">Fergana Region</option>
-                          <option value="Namangan Region">Namangan Region</option>
+                          {CITY_OPTIONS.map((city) => (
+                            <option key={city} value={city}>
+                              {translateCity(city, t)}
+                            </option>
+                          ))}
                         </select>
                       </div>
                       <div>
@@ -334,12 +346,12 @@ export default function Checkout() {
                         />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-                      <input placeholder={`${t('house_no')} *`} required value={formData.house} onChange={(e) => setFormData({ ...formData, house: e.target.value })} className="p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
-                      <input placeholder={t('entrance')} value={formData.entrance} onChange={(e) => setFormData({ ...formData, entrance: e.target.value })} className="p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
-                      <input placeholder={t('floor')} value={formData.floor} onChange={(e) => setFormData({ ...formData, floor: e.target.value })} className="p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
-                      <input placeholder={`${t('apartment')} *`} required value={formData.apartment} onChange={(e) => setFormData({ ...formData, apartment: e.target.value })} className="p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
-                      <input placeholder={t('intercom')} value={formData.intercom} onChange={(e) => setFormData({ ...formData, intercom: e.target.value })} className="p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
+                    <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 sm:gap-3">
+                      <input placeholder={`${t('house_no')} *`} required value={formData.house} onChange={(e) => setFormData({ ...formData, house: e.target.value })} className="min-w-0 p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
+                      <input placeholder={t('entrance')} value={formData.entrance} onChange={(e) => setFormData({ ...formData, entrance: e.target.value })} className="min-w-0 p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
+                      <input placeholder={t('floor')} value={formData.floor} onChange={(e) => setFormData({ ...formData, floor: e.target.value })} className="min-w-0 p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
+                      <input placeholder={`${t('apartment')} *`} required value={formData.apartment} onChange={(e) => setFormData({ ...formData, apartment: e.target.value })} className="min-w-0 p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
+                      <input placeholder={t('intercom')} value={formData.intercom} onChange={(e) => setFormData({ ...formData, intercom: e.target.value })} className="min-w-0 col-span-2 sm:col-span-1 p-3 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg" />
                     </div>
                   </>
                 )}
@@ -352,12 +364,12 @@ export default function Checkout() {
               </div>
             </div>
 
-            <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
+            <div className="bg-white dark:bg-dark-card p-4 sm:p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
               <h3 className="font-manrope font-bold text-base pb-3 border-b border-light-border/60 dark:border-dark-border/40 flex items-center gap-2">
-                <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs">3</span>
+                <span className="w-6 h-6 rounded-full bg-primary/10 text-primary flex items-center justify-center font-bold text-xs shrink-0">3</span>
                 {t('payment_method')}
               </h3>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-3 gap-2 sm:gap-3">
                 {[
                   { id: 'click', label: 'CLICK' },
                   { id: 'payme', label: 'Payme' },
@@ -367,7 +379,7 @@ export default function Checkout() {
                     key={pay.id}
                     type="button"
                     onClick={() => setPaymentMethod(pay.id)}
-                    className={`py-3.5 rounded-xl border-2 font-bold text-xs transition-all ${
+                    className={`py-3 px-1.5 sm:px-3 min-h-[44px] rounded-xl border-2 font-bold text-[11px] sm:text-xs transition-all ${
                       paymentMethod === pay.id
                         ? 'border-primary bg-primary/10 text-primary'
                         : 'border-light-border dark:border-dark-border'
@@ -395,8 +407,8 @@ export default function Checkout() {
             </button>
           </form>
 
-          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
-            <div className="bg-white dark:bg-dark-card p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
+          <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-36 xl:top-40 min-w-0">
+            <div className="bg-white dark:bg-dark-card p-4 sm:p-6 rounded-2xl border border-light-border dark:border-dark-border space-y-4 shadow-sm">
               <h3 className="font-manrope font-bold text-base pb-3 border-b border-light-border/60 dark:border-dark-border/40">
                 {t('cart_title')}
               </h3>
@@ -427,18 +439,18 @@ export default function Checkout() {
                 ))}
               </div>
 
-              <div className="flex gap-2 pt-2 border-t border-light-border dark:border-dark-border">
+              <div className="flex flex-col sm:flex-row gap-2 pt-2 border-t border-light-border dark:border-dark-border">
                 <input
                   type="text"
                   value={promoCode}
                   onChange={(e) => setPromoCode(e.target.value)}
                   placeholder={`${t('promo_code')} (DAFNA15)`}
-                  className="flex-1 text-xs p-2.5 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg"
+                  className="flex-1 min-w-0 text-xs p-2.5 border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg rounded-lg"
                 />
                 <button
                   type="button"
                   onClick={handleApplyPromo}
-                  className="bg-primary text-white px-4 rounded-lg font-bold text-xs"
+                  className="bg-primary text-white px-4 py-2.5 rounded-lg font-bold text-xs whitespace-nowrap"
                 >
                   {t('apply')}
                 </button>

@@ -1,8 +1,10 @@
 import React, { createContext, useCallback, useContext, useState } from 'react';
+import { useLanguage } from './LanguageContext';
 
 const ToastContext = createContext();
 
 export const ToastProvider = ({ children }) => {
+  const { t } = useLanguage();
   const [toasts, setToasts] = useState([]);
 
   const removeToast = useCallback((id) => {
@@ -34,7 +36,7 @@ export const ToastProvider = ({ children }) => {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div className="fixed bottom-20 md:bottom-6 right-4 z-[100] flex flex-col gap-2.5 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-20 md:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-[100] flex flex-col gap-2.5 sm:max-w-sm sm:w-full pointer-events-none">
         {toasts.map((toast) => (
           <div
             key={toast.id}
@@ -49,7 +51,7 @@ export const ToastProvider = ({ children }) => {
             <button
               onClick={() => removeToast(toast.id)}
               className="opacity-70 hover:opacity-100 shrink-0"
-              aria-label="Close notification"
+              aria-label={t('close_notification')}
             >
               <span className="material-symbols-outlined text-sm">close</span>
             </button>

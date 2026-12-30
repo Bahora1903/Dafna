@@ -29,7 +29,7 @@ export default function Home() {
         if (active) setBestSellers(res.items || []);
       })
       .catch((err) => {
-        if (active) setLoadError(err.message || 'Не удалось загрузить хиты продаж');
+        if (active) setLoadError(err.message || t('err_load_best_sellers'));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -37,31 +37,31 @@ export default function Home() {
     return () => {
       active = false;
     };
-  }, [currentLang]);
+  }, [currentLang, t]);
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
     if (!email.trim()) return;
     setSubmittingSub(true);
     try {
-      const res = await commerceApi.subscribeNewsletter(email.trim());
-      showToast(res.message || 'Вы подписаны на рассылку!', 'success');
+      await commerceApi.subscribeNewsletter(email.trim());
+      showToast(t('newsletter_success'), 'success');
       setEmail('');
     } catch (err) {
-      showToast(err.message || 'Ошибка подписки', 'error');
+      showToast(err.message || t('err_subscribe'), 'error');
     } finally {
       setSubmittingSub(false);
     }
   };
 
   return (
-    <div className="space-y-16 pb-16">
+    <div className="space-y-12 md:space-y-16 pb-12 md:pb-16">
       <ShowcaseCarousel />
 
       {/* Promotional Grid */}
       <section className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-5 sm:p-6 flex flex-col justify-end text-white h-[280px] sm:h-[320px] lg:h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
               style={{ backgroundImage: `url('/images/hero_slide_1.jpg')` }}
@@ -84,7 +84,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
+          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-5 sm:p-6 flex flex-col justify-end text-white h-[280px] sm:h-[320px] lg:h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
               style={{ backgroundImage: `url('/images/hero_slide_2.jpg')` }}
@@ -105,7 +105,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
+          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-5 sm:p-6 flex flex-col justify-end text-white h-[280px] sm:h-[320px] lg:h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
               style={{ backgroundImage: `url('/images/hero_slide_3.jpg')` }}
@@ -127,7 +127,7 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-6 flex flex-col justify-end text-white h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
+          <div className="group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-dark-card border border-light-border dark:border-dark-border p-5 sm:p-6 flex flex-col justify-end text-white h-[280px] sm:h-[320px] lg:h-[350px] shadow-sm hover:shadow-lg transition-all duration-300">
             <div
               className="absolute inset-0 bg-cover bg-center group-hover:scale-105 transition-transform duration-500"
               style={{ backgroundImage: `url('/images/kids_bookshelf.jpg')` }}
@@ -153,7 +153,7 @@ export default function Home() {
       {/* Best Sellers */}
       <section className="py-16 border-t border-light-border/40 dark:border-dark-border/40">
         <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop">
-          <div className="flex justify-between items-end mb-10">
+          <div className="flex flex-wrap justify-between items-end gap-4 mb-8 sm:mb-10">
             <div>
               <h2 className="font-manrope font-extrabold text-2xl md:text-3xl text-light-text-main dark:text-white">
                 {t('best_sellers')}
@@ -171,7 +171,7 @@ export default function Home() {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {Array(4)
                 .fill(0)
                 .map((_, i) => (
@@ -187,7 +187,7 @@ export default function Home() {
               {loadError}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
               {bestSellers.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -207,12 +207,12 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="flex justify-center border-b border-light-border dark:border-dark-border mb-8 max-w-xs mx-auto">
+        <div className="flex justify-center border-b border-light-border dark:border-dark-border mb-8 max-w-md mx-auto overflow-x-auto custom-scroll-hide">
           {['blog', 'projects', 'reviews'].map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 pb-3 text-xs font-extrabold uppercase tracking-wider transition-all border-b-2 ${
+              className={`flex-1 pb-3 px-2 whitespace-nowrap text-xs font-extrabold uppercase tracking-wider transition-all border-b-2 ${
                 activeTab === tab
                   ? 'border-primary text-primary dark:text-dark-primary'
                   : 'border-transparent text-light-text-secondary dark:text-dark-text-secondary opacity-70'
@@ -352,7 +352,7 @@ export default function Home() {
               <button
                 type="submit"
                 disabled={submittingSub}
-                className="bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white font-bold px-6 py-3 rounded-lg text-xs transition-all active:scale-95 shadow-md"
+                className="bg-primary hover:bg-primary-hover disabled:bg-slate-400 text-white font-bold px-6 py-3 min-h-[44px] w-full sm:w-auto rounded-lg text-xs transition-all active:scale-95 shadow-md whitespace-nowrap"
               >
                 {submittingSub ? '...' : t('subscribe_btn')}
               </button>

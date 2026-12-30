@@ -13,8 +13,15 @@ import {
 import { resolveImageUrl } from '../api/client';
 import { adminApi, catalogApi, leadsApi, ordersApi } from '../api/endpoints';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 import { useWebSocket } from '../context/WebSocketContext';
+import {
+  translateCategory,
+  translateOrderStatus,
+  translateProductStatus,
+  translateRole,
+} from '../utils/i18nHelpers';
 
 const ORDER_STATUSES = ['new', 'confirmed', 'in_progress', 'completed', 'cancelled'];
 const LEAD_STATUSES = ['new', 'in_progress', 'completed', 'cancelled'];
@@ -59,6 +66,7 @@ const EMPTY_PRODUCT_FORM = {
 
 export default function Admin() {
   const { user: currentUser } = useAuth();
+  const { currentLang, t } = useLanguage();
   const { showToast } = useToast();
   const { connected, subscribe } = useWebSocket();
 
@@ -81,6 +89,20 @@ export default function Admin() {
   const [productForm, setProductForm] = useState(EMPTY_PRODUCT_FORM);
   const [uploadingImg, setUploadingImg] = useState(false);
 
+  useEffect(() => {
+    if (!productModalOpen) return;
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setProductModalOpen(false);
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [productModalOpen]);
+
   const [orders, setOrders] = useState([]);
   const [orderFilter, setOrderFilter] = useState('');
 
@@ -93,20 +115,20 @@ export default function Admin() {
       const data = await adminApi.dashboard(days);
       setDashboard(data);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки статистики', 'error');
+      showToast(err.message || t('admin_err_dashboard'), 'error');
     } finally {
       setLoadingDash(false);
     }
-  }, [days, showToast]);
+  }, [days, showToast, t]);
 
   const loadUsers = useCallback(async () => {
     try {
       const data = await adminApi.users({ search: userSearch || undefined, limit: 100 });
       setUsers(data.items || []);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки пользователей', 'error');
+      showToast(err.message || t('admin_err_users'), 'error');
     }
-  }, [userSearch, showToast]);
+  }, [userSearch, showToast, t]);
 
   const loadCatalogMeta = useCallback(async () => {
     try {
@@ -114,18 +136,18 @@ export default function Admin() {
       setCategories(cats || []);
       setBrands(brs || []);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки справочников', 'error');
+      showToast(err.message || t('admin_err_meta'), 'error');
     }
-  }, [showToast]);
+  }, [showToast, t]);
 
   const loadProducts = useCallback(async () => {
     try {
-      const data = await catalogApi.products({ limit: 100, offset: 0, lang: 'ru' }, { auth: true });
+      const data = await catalogApi.products({ limit: 100, offset: 0, lang: currentLang }, { auth: true });
       setProducts(data.items || []);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки товаров', 'error');
+      showToast(err.message || t('admin_err_products'), 'error');
     }
-  }, [showToast]);
+  }, [currentLang, showToast, t]);
 
   const loadOrders = useCallback(async () => {
     try {
@@ -135,27 +157,27 @@ export default function Admin() {
       });
       setOrders(data.items || []);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки заказов', 'error');
+      showToast(err.message || t('admin_err_orders'), 'error');
     }
-  }, [orderFilter, showToast]);
+  }, [orderFilter, showToast, t]);
 
   const loadQuickOrders = useCallback(async () => {
     try {
       const data = await leadsApi.listQuickOrders();
       setQuickOrders(Array.isArray(data) ? data : []);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки быстрых заявок', 'error');
+      showToast(err.message || t('admin_err_quick'), 'error');
     }
-  }, [showToast]);
+  }, [showToast, t]);
 
   const loadB2BRequests = useCallback(async () => {
     try {
       const data = await leadsApi.listB2BRequests();
       setB2BRequests(Array.isArray(data) ? data : []);
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки B2B заявок', 'error');
+      showToast(err.message || t('admin_err_b2b'), 'error');
     }
-  }, [showToast]);
+  }, [showToast, t]);
 
   useEffect(() => {
     loadDashboard();
@@ -192,31 +214,31 @@ export default function Admin() {
   const handleRoleChange = async (userId, role) => {
     try {
       await adminApi.updateUserRole(userId, role);
-      showToast('Роль пользователя обновлена', 'success');
+      showToast(t('admin_toast_role_updated'), 'success');
       loadUsers();
     } catch (err) {
-      showToast(err.message || 'Не удалось изменить роль', 'error');
+      showToast(err.message || t('admin_err_role'), 'error');
     }
   };
 
   const handleToggleActive = async (userId) => {
     try {
       const res = await adminApi.toggleUserActive(userId);
-      showToast(res.message, 'success');
+      showToast(res.is_active ? t('admin_user_activated') : t('admin_user_deactivated'), 'success');
       loadUsers();
     } catch (err) {
-      showToast(err.message || 'Не удалось изменить статус', 'error');
+      showToast(err.message || t('admin_err_toggle_active'), 'error');
     }
   };
 
   const handleOrderStatus = async (orderId, status) => {
     try {
       await ordersApi.updateStatus(orderId, status);
-      showToast(`Статус заказа обновлён: ${status}`, 'success');
+      showToast(t('admin_toast_order_status', { status: translateOrderStatus(status, t) }), 'success');
       loadOrders();
       loadDashboard();
     } catch (err) {
-      showToast(err.message || 'Ошибка обновления статуса', 'error');
+      showToast(err.message || t('admin_err_status'), 'error');
     }
   };
 
@@ -225,20 +247,20 @@ export default function Admin() {
     try {
       await catalogApi.createCategory(newCat);
       setNewCat({ key: '', name: '' });
-      showToast('Категория добавлена', 'success');
+      showToast(t('admin_toast_cat_added'), 'success');
       loadCatalogMeta();
     } catch (err) {
-      showToast(err.message || 'Ошибка создания категории', 'error');
+      showToast(err.message || t('admin_err_create_cat'), 'error');
     }
   };
 
   const handleDeleteCategory = async (id) => {
     try {
       await catalogApi.deleteCategory(id);
-      showToast('Категория удалена', 'success');
+      showToast(t('admin_toast_cat_deleted'), 'success');
       loadCatalogMeta();
     } catch (err) {
-      showToast(err.message || 'Не удалось удалить категорию', 'error');
+      showToast(err.message || t('admin_err_delete_cat'), 'error');
     }
   };
 
@@ -247,20 +269,20 @@ export default function Admin() {
     try {
       await catalogApi.createBrand({ name: newBrand });
       setNewBrand('');
-      showToast('Бренд добавлен', 'success');
+      showToast(t('admin_toast_brand_added'), 'success');
       loadCatalogMeta();
     } catch (err) {
-      showToast(err.message || 'Ошибка создания бренда', 'error');
+      showToast(err.message || t('admin_err_create_brand'), 'error');
     }
   };
 
   const handleDeleteBrand = async (id) => {
     try {
       await catalogApi.deleteBrand(id);
-      showToast('Бренд удалён', 'success');
+      showToast(t('admin_toast_brand_deleted'), 'success');
       loadCatalogMeta();
     } catch (err) {
-      showToast(err.message || 'Не удалось удалить бренд', 'error');
+      showToast(err.message || t('admin_err_delete_brand'), 'error');
     }
   };
 
@@ -313,9 +335,9 @@ export default function Admin() {
     try {
       const res = await catalogApi.uploadImage(file);
       setProductForm((prev) => ({ ...prev, image: res.url }));
-      showToast('Фото загружено', 'success');
+      showToast(t('admin_toast_img_uploaded'), 'success');
     } catch (err) {
-      showToast(err.message || 'Ошибка загрузки фото', 'error');
+      showToast(err.message || t('admin_err_upload_img'), 'error');
     } finally {
       setUploadingImg(false);
     }
@@ -361,88 +383,88 @@ export default function Admin() {
     try {
       if (editingProductId) {
         await catalogApi.updateProduct(editingProductId, payload);
-        showToast('Товар обновлён', 'success');
+        showToast(t('admin_toast_product_updated'), 'success');
       } else {
         await catalogApi.createProduct({ ...payload, id: productForm.id.trim().toLowerCase() });
-        showToast('Товар создан', 'success');
+        showToast(t('admin_toast_product_created'), 'success');
       }
       setProductModalOpen(false);
       loadProducts();
       loadDashboard();
     } catch (err) {
-      showToast(err.message || 'Ошибка сохранения товара', 'error');
+      showToast(err.message || t('admin_err_save_product'), 'error');
     }
   };
 
   const handleDeleteProduct = async (id) => {
-    if (!window.confirm(`Удалить товар "${id}"?`)) return;
+    if (!window.confirm(t('admin_confirm_delete_product', { id }))) return;
     try {
       await catalogApi.deleteProduct(id);
-      showToast('Товар удалён', 'success');
+      showToast(t('admin_toast_product_deleted'), 'success');
       loadProducts();
       loadDashboard();
     } catch (err) {
-      showToast(err.message || 'Ошибка удаления товара', 'error');
+      showToast(err.message || t('admin_err_delete_product'), 'error');
     }
   };
 
   const handleQuickOrderStatus = async (id, status) => {
     try {
       await leadsApi.updateQuickOrderStatus(id, status);
-      showToast(`Статус заявки «1 клик» обновлён: ${status}`, 'success');
+      showToast(t('admin_toast_quick_status', { status: translateOrderStatus(status, t) }), 'success');
       loadQuickOrders();
     } catch (err) {
-      showToast(err.message || 'Ошибка обновления статуса', 'error');
+      showToast(err.message || t('admin_err_status'), 'error');
     }
   };
 
   const handleB2BStatus = async (id, status) => {
     try {
       await leadsApi.updateB2BRequestStatus(id, status);
-      showToast(`Статус B2B-заявки обновлён: ${status}`, 'success');
+      showToast(t('admin_toast_b2b_status', { status: translateOrderStatus(status, t) }), 'success');
       loadB2BRequests();
     } catch (err) {
-      showToast(err.message || 'Ошибка обновления статуса', 'error');
+      showToast(err.message || t('admin_err_status'), 'error');
     }
   };
 
   const tabs = [
-    { id: 'dashboard', label: 'Дашборд', icon: 'dashboard' },
-    { id: 'orders', label: 'Заказы', icon: 'receipt_long' },
-    { id: 'quick', label: '1 клик', icon: 'bolt' },
-    { id: 'b2b', label: 'B2B заявки', icon: 'business_center' },
-    { id: 'products', label: 'Товары', icon: 'inventory_2' },
-    { id: 'taxonomy', label: 'Категории и бренды', icon: 'category' },
-    { id: 'users', label: 'Пользователи', icon: 'group' },
+    { id: 'dashboard', label: t('admin_tab_dashboard'), icon: 'dashboard' },
+    { id: 'orders', label: t('admin_tab_orders'), icon: 'receipt_long' },
+    { id: 'quick', label: t('admin_tab_quick'), icon: 'bolt' },
+    { id: 'b2b', label: t('admin_tab_b2b'), icon: 'business_center' },
+    { id: 'products', label: t('admin_tab_products'), icon: 'inventory_2' },
+    { id: 'taxonomy', label: t('admin_tab_taxonomy'), icon: 'category' },
+    { id: 'users', label: t('admin_tab_users'), icon: 'group' },
   ];
 
   return (
-    <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-8 space-y-6">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-6 sm:py-8 space-y-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <div>
+      <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+        <div className="min-w-0">
           <h1 className="font-manrope font-extrabold text-2xl md:text-3xl text-light-text-main dark:text-white">
-            Админ-панель Dafna
+            {t('admin_title')}
           </h1>
-          <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary mt-1 flex items-center gap-2">
-            <span>Управление магазином, заказами и пользователями</span>
+          <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary mt-1 flex flex-wrap items-center gap-2">
+            <span>{t('admin_subtitle')}</span>
             <span
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold ${
                 connected ? 'bg-green-500/15 text-green-600' : 'bg-slate-400/15 text-slate-500'
               }`}
             >
               <span className={`w-1.5 h-1.5 rounded-full ${connected ? 'bg-green-500' : 'bg-slate-400'}`} />
-              {connected ? 'Live WS' : 'Offline'}
+              {connected ? t('admin_ws_live') : t('admin_ws_offline')}
             </span>
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex overflow-x-auto custom-scroll-hide lg:flex-wrap gap-2 w-full lg:w-auto pb-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition-all ${
                 activeTab === tab.id
                   ? 'bg-primary text-white shadow-md'
                   : 'bg-white dark:bg-dark-card border border-light-border dark:border-dark-border text-light-text-main dark:text-white hover:border-primary/50'
@@ -468,31 +490,31 @@ export default function Admin() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                 {[
-                  { label: 'Пользователи', value: dashboard.total_users, icon: 'group', color: 'text-blue-600 bg-blue-500/10' },
-                  { label: 'Товары', value: dashboard.total_products, icon: 'chair', color: 'text-purple-600 bg-purple-500/10' },
-                  { label: 'Заказы', value: dashboard.total_orders, icon: 'shopping_bag', color: 'text-amber-600 bg-amber-500/10' },
+                  { label: t('admin_kpi_users'), value: dashboard.total_users, icon: 'group', color: 'text-blue-600 bg-blue-500/10' },
+                  { label: t('admin_kpi_products'), value: dashboard.total_products, icon: 'chair', color: 'text-purple-600 bg-purple-500/10' },
+                  { label: t('admin_kpi_orders'), value: dashboard.total_orders, icon: 'shopping_bag', color: 'text-amber-600 bg-amber-500/10' },
                   {
-                    label: 'Выручка',
+                    label: t('admin_kpi_revenue'),
                     value: `$${Number(dashboard.total_revenue).toLocaleString('en-US', { minimumFractionDigits: 2 })}`,
                     icon: 'payments',
                     color: 'text-green-600 bg-green-500/10',
                   },
                 ].map((kpi) => (
                   <div
-                    key={kpi.label}
-                    className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm flex items-center justify-between"
+                    key={kpi.icon}
+                    className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-4 sm:p-5 shadow-sm flex items-center justify-between gap-3 min-w-0"
                   >
-                    <div>
-                      <span className="text-[11px] font-bold text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-wider">
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-bold text-light-text-secondary dark:text-dark-text-secondary uppercase tracking-wider block truncate">
                         {kpi.label}
                       </span>
-                      <div className="font-manrope font-extrabold text-2xl text-light-text-main dark:text-white mt-1">
+                      <div className="font-manrope font-extrabold text-xl sm:text-2xl text-light-text-main dark:text-white mt-1 truncate">
                         {kpi.value}
                       </div>
                     </div>
-                    <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${kpi.color}`}>
+                    <div className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center shrink-0 ${kpi.color}`}>
                       <span className="material-symbols-outlined text-2xl">{kpi.icon}</span>
                     </div>
                   </div>
@@ -511,41 +533,41 @@ export default function Admin() {
                         : 'bg-white dark:bg-dark-card border-light-border dark:border-dark-border text-light-text-main dark:text-white'
                     }`}
                   >
-                    {d} дней
+                    {t('admin_days_btn', { days: d })}
                   </button>
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
+                <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-4 sm:p-5 shadow-sm min-w-0">
                   <h3 className="font-manrope font-bold text-sm text-light-text-main dark:text-white mb-4">
-                    Динамика выручки и заказов ({days} дн.)
+                    {t('admin_chart_revenue', { days })}
                   </h3>
-                  <div className="h-64">
+                  <div className="h-60 sm:h-64 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
                       <AreaChart data={dashboard.orders_series}>
                         <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                         <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(v) => v.slice(5)} />
                         <YAxis tick={{ fontSize: 10 }} />
                         <Tooltip />
-                        <Area type="monotone" dataKey="revenue" name="Выручка ($)" stroke="#005cab" fill="#005cab" fillOpacity={0.18} />
+                        <Area type="monotone" dataKey="revenue" name={t('admin_chart_revenue_series')} stroke="#005cab" fill="#005cab" fillOpacity={0.18} />
                       </AreaChart>
                     </ResponsiveContainer>
                   </div>
                 </div>
 
-                <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm">
+                <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-4 sm:p-5 shadow-sm min-w-0">
                   <h3 className="font-manrope font-bold text-sm text-light-text-main dark:text-white mb-4">
-                    Новые пользователи ({days} дн.)
+                    {t('admin_chart_users', { days })}
                   </h3>
-                  <div className="h-64">
+                  <div className="h-60 sm:h-64 w-full min-w-0">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={dashboard.users_series}>
                         <CartesianGrid strokeDasharray="3 3" opacity={0.2} />
                         <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(v) => v.slice(5)} />
                         <YAxis allowDecimals={false} tick={{ fontSize: 10 }} />
                         <Tooltip />
-                        <Bar dataKey="users_count" name="Регистрации" fill="#C8A97E" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="users_count" name={t('admin_chart_users_series')} fill="#C8A97E" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -556,13 +578,13 @@ export default function Admin() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-3">
                   <h3 className="font-manrope font-bold text-sm text-light-text-main dark:text-white">
-                    Последние заказы
+                    {t('admin_recent_orders')}
                   </h3>
                   <div className="space-y-2 text-xs">
                     {dashboard.recent_orders.map((o) => (
                       <div
                         key={o.id}
-                        className="flex justify-between items-center p-2.5 rounded-xl bg-light-bg dark:bg-dark-bg"
+                        className="flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-light-bg dark:bg-dark-bg"
                       >
                         <div>
                           <span className="font-bold text-light-text-main dark:text-white">#{o.order_num}</span>
@@ -571,7 +593,7 @@ export default function Admin() {
                         <div className="flex items-center gap-2">
                           <span className="font-bold text-primary dark:text-dark-primary">${Number(o.total_amount).toFixed(2)}</span>
                           <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${STATUS_BADGE[o.status] || ''}`}>
-                            {o.status}
+                            {translateOrderStatus(o.status, t)}
                           </span>
                         </div>
                       </div>
@@ -581,20 +603,20 @@ export default function Admin() {
 
                 <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-3">
                   <h3 className="font-manrope font-bold text-sm text-light-text-main dark:text-white">
-                    Последние пользователи
+                    {t('admin_recent_users')}
                   </h3>
                   <div className="space-y-2 text-xs">
                     {dashboard.recent_users.map((u) => (
                       <div
                         key={u.id}
-                        className="flex justify-between items-center p-2.5 rounded-xl bg-light-bg dark:bg-dark-bg"
+                        className="flex flex-wrap justify-between items-center gap-2 p-2.5 rounded-xl bg-light-bg dark:bg-dark-bg"
                       >
                         <div>
                           <div className="font-bold text-light-text-main dark:text-white">{u.name}</div>
                           <div className="text-[11px] text-light-text-secondary">{u.email}</div>
                         </div>
                         <span className="px-2 py-0.5 rounded-full bg-primary/10 text-primary dark:text-dark-primary text-[10px] font-bold uppercase">
-                          {u.role}
+                          {translateRole(u.role, t)}
                         </span>
                       </div>
                     ))}
@@ -611,30 +633,30 @@ export default function Admin() {
         <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
           <div className="flex flex-wrap justify-between items-center gap-3">
             <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">
-              Заказы ({orders.length})
+              {t('admin_tab_orders')} ({orders.length})
             </h2>
             <select
               value={orderFilter}
               onChange={(e) => setOrderFilter(e.target.value)}
               className="text-xs px-3 py-2 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-light-text-main dark:text-white"
             >
-              <option value="">Все статусы</option>
+              <option value="">{t('admin_all_statuses')}</option>
               {ORDER_STATUSES.map((st) => (
-                <option key={st} value={st}>{st}</option>
+                <option key={st} value={st}>{translateOrderStatus(st, t)}</option>
               ))}
             </select>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto custom-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+            <table className="w-full min-w-[680px] text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-light-border dark:border-dark-border text-light-text-secondary uppercase text-[10px]">
-                  <th className="py-3 pr-3">№</th>
-                  <th className="py-3 pr-3">Покупатель</th>
-                  <th className="py-3 pr-3">Состав</th>
-                  <th className="py-3 pr-3">Сумма</th>
-                  <th className="py-3 pr-3">Статус</th>
-                  <th className="py-3">Действие</th>
+                  <th className="py-3 pr-3">{t('admin_th_num')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_customer')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_items')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_total')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_status')}</th>
+                  <th className="py-3">{t('admin_th_action')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -653,7 +675,7 @@ export default function Admin() {
                     </td>
                     <td className="py-3 pr-3">
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${STATUS_BADGE[ord.status] || ''}`}>
-                        {ord.status}
+                        {translateOrderStatus(ord.status, t)}
                       </span>
                     </td>
                     <td className="py-3">
@@ -663,7 +685,7 @@ export default function Admin() {
                         className="text-xs px-2.5 py-1.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-light-text-main dark:text-white"
                       >
                         {ORDER_STATUSES.map((st) => (
-                          <option key={st} value={st}>{st}</option>
+                          <option key={st} value={st}>{translateOrderStatus(st, t)}</option>
                         ))}
                       </select>
                     </td>
@@ -679,23 +701,23 @@ export default function Admin() {
       {activeTab === 'quick' && (
         <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
           <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">
-            Заявки «Купить в 1 клик» ({quickOrders.length})
+            {t('admin_quick_title')} ({quickOrders.length})
           </h2>
           {quickOrders.length === 0 ? (
             <div className="text-center py-10 text-xs text-light-text-secondary">
-              Заявок пока нет.
+              {t('admin_quick_empty')}
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+            <div className="overflow-x-auto custom-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+              <table className="w-full min-w-[680px] text-left text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-light-border dark:border-dark-border text-light-text-secondary uppercase text-[10px]">
                     <th className="py-3 pr-3">#</th>
-                    <th className="py-3 pr-3">Клиент</th>
-                    <th className="py-3 pr-3">Товар</th>
-                    <th className="py-3 pr-3">Комментарий</th>
-                    <th className="py-3 pr-3">Статус</th>
-                    <th className="py-3">Действие</th>
+                    <th className="py-3 pr-3">{t('admin_th_client')}</th>
+                    <th className="py-3 pr-3">{t('admin_th_product')}</th>
+                    <th className="py-3 pr-3">{t('admin_th_comment')}</th>
+                    <th className="py-3 pr-3">{t('admin_th_status')}</th>
+                    <th className="py-3">{t('admin_th_action')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -715,7 +737,7 @@ export default function Admin() {
                       <td className="py-3 pr-3 max-w-xs">{q.note || '—'}</td>
                       <td className="py-3 pr-3">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${STATUS_BADGE[q.status] || ''}`}>
-                          {q.status}
+                          {translateOrderStatus(q.status, t)}
                         </span>
                       </td>
                       <td className="py-3">
@@ -725,7 +747,7 @@ export default function Admin() {
                           className="text-xs px-2.5 py-1.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
                         >
                           {LEAD_STATUSES.map((st) => (
-                            <option key={st} value={st}>{st}</option>
+                            <option key={st} value={st}>{translateOrderStatus(st, t)}</option>
                           ))}
                         </select>
                       </td>
@@ -742,23 +764,23 @@ export default function Admin() {
       {activeTab === 'b2b' && (
         <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
           <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">
-            B2B и индивидуальные заявки ({b2bRequests.length})
+            {t('admin_b2b_title')} ({b2bRequests.length})
           </h2>
           {b2bRequests.length === 0 ? (
             <div className="text-center py-10 text-xs text-light-text-secondary">
-              B2B-заявок пока нет.
+              {t('admin_b2b_empty')}
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+            <div className="overflow-x-auto custom-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+              <table className="w-full min-w-[720px] text-left text-xs border-collapse">
                 <thead>
                   <tr className="border-b border-light-border dark:border-dark-border text-light-text-secondary uppercase text-[10px]">
                     <th className="py-3 pr-3">#</th>
-                    <th className="py-3 pr-3">Компания / Контакт</th>
-                    <th className="py-3 pr-3">Проект / Бюджет</th>
-                    <th className="py-3 pr-3">Описание</th>
-                    <th className="py-3 pr-3">Статус</th>
-                    <th className="py-3">Действие</th>
+                    <th className="py-3 pr-3">{t('admin_th_company_contact')}</th>
+                    <th className="py-3 pr-3">{t('admin_th_project_budget')}</th>
+                    <th className="py-3 pr-3">{t('admin_th_description')}</th>
+                    <th className="py-3 pr-3">{t('admin_th_status')}</th>
+                    <th className="py-3">{t('admin_th_action')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -774,12 +796,12 @@ export default function Admin() {
                       </td>
                       <td className="py-3 pr-3">
                         <div className="font-semibold">{b.project_type}</div>
-                        <div className="text-[11px] text-light-text-secondary">{b.budget || 'Бюджет не указан'}</div>
+                        <div className="text-[11px] text-light-text-secondary">{b.budget || t('admin_no_budget')}</div>
                       </td>
                       <td className="py-3 pr-3 max-w-xs">{b.details || '—'}</td>
                       <td className="py-3 pr-3">
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${STATUS_BADGE[b.status] || ''}`}>
-                          {b.status}
+                          {translateOrderStatus(b.status, t)}
                         </span>
                       </td>
                       <td className="py-3">
@@ -789,7 +811,7 @@ export default function Admin() {
                           className="text-xs px-2.5 py-1.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
                         >
                           {LEAD_STATUSES.map((st) => (
-                            <option key={st} value={st}>{st}</option>
+                            <option key={st} value={st}>{translateOrderStatus(st, t)}</option>
                           ))}
                         </select>
                       </td>
@@ -805,28 +827,28 @@ export default function Admin() {
       {/* PRODUCTS TAB */}
       {activeTab === 'products' && (
         <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap justify-between items-center gap-3">
             <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">
-              Товары ({products.length})
+              {t('admin_tab_products')} ({products.length})
             </h2>
             <button
               onClick={openCreateProduct}
-              className="bg-primary text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md"
+              className="bg-primary text-white px-4 py-2 rounded-lg text-xs font-bold shadow-md whitespace-nowrap"
             >
-              + Добавить товар
+              {t('admin_add_product')}
             </button>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto custom-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+            <table className="w-full min-w-[680px] text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-light-border dark:border-dark-border text-light-text-secondary uppercase text-[10px]">
-                  <th className="py-3 pr-3">Товар</th>
-                  <th className="py-3 pr-3">Категория</th>
-                  <th className="py-3 pr-3">Бренд</th>
-                  <th className="py-3 pr-3">Цена</th>
-                  <th className="py-3 pr-3">Статус</th>
-                  <th className="py-3 text-right">Действия</th>
+                  <th className="py-3 pr-3">{t('admin_th_product')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_category')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_brand')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_price')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_status')}</th>
+                  <th className="py-3 text-right">{t('admin_th_actions')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -839,20 +861,20 @@ export default function Admin() {
                         <div className="text-[10px] text-light-text-secondary">{p.id}</div>
                       </div>
                     </td>
-                    <td className="py-3 pr-3">{p.category}</td>
+                    <td className="py-3 pr-3">{translateCategory(p.category_key, p.category, t)}</td>
                     <td className="py-3 pr-3">{p.brand}</td>
                     <td className="py-3 pr-3 font-bold text-primary dark:text-dark-primary">${Number(p.price).toFixed(2)}</td>
                     <td className="py-3 pr-3">
                       <span className="px-2 py-0.5 rounded-full bg-light-bg dark:bg-dark-bg text-[10px] font-bold uppercase">
-                        {p.status}
+                        {translateProductStatus(p.status, t)}
                       </span>
                     </td>
                     <td className="py-3 text-right space-x-2">
                       <button onClick={() => openEditProduct(p)} className="text-primary font-bold hover:underline">
-                        Изменить
+                        {t('edit')}
                       </button>
                       <button onClick={() => handleDeleteProduct(p.id)} className="text-red-500 font-bold hover:underline">
-                        Удалить
+                        {t('delete')}
                       </button>
                     </td>
                   </tr>
@@ -867,35 +889,35 @@ export default function Admin() {
       {activeTab === 'taxonomy' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
-            <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">Категории</h2>
-            <form onSubmit={handleCreateCategory} className="flex gap-2 text-xs">
+            <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">{t('admin_categories')}</h2>
+            <form onSubmit={handleCreateCategory} className="flex flex-col sm:flex-row gap-2 text-xs">
               <input
                 type="text"
                 required
-                placeholder="key (e.g. kids)"
+                placeholder={t('admin_cat_key_placeholder')}
                 value={newCat.key}
                 onChange={(e) => setNewCat({ ...newCat, key: e.target.value })}
-                className="flex-1 p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
+                className="flex-1 min-w-0 p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
               />
               <input
                 type="text"
                 required
-                placeholder="Название"
+                placeholder={t('admin_cat_name_placeholder')}
                 value={newCat.name}
                 onChange={(e) => setNewCat({ ...newCat, name: e.target.value })}
-                className="flex-1 p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
+                className="flex-1 min-w-0 p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
               />
-              <button type="submit" className="bg-primary text-white px-4 rounded-lg font-bold">+</button>
+              <button type="submit" className="bg-primary text-white px-4 py-2.5 rounded-lg font-bold">+</button>
             </form>
             <div className="space-y-2 text-xs">
               {categories.map((c) => (
                 <div key={c.id} className="flex justify-between items-center p-3 rounded-xl bg-light-bg dark:bg-dark-bg">
                   <div>
-                    <span className="font-bold text-light-text-main dark:text-white">{c.name}</span>
+                    <span className="font-bold text-light-text-main dark:text-white">{translateCategory(c.key, c.name, t)}</span>
                     <span className="text-light-text-secondary ml-2">({c.key})</span>
                   </div>
                   <button onClick={() => handleDeleteCategory(c.id)} className="text-red-500 font-bold hover:underline">
-                    Удалить
+                    {t('delete')}
                   </button>
                 </div>
               ))}
@@ -903,12 +925,12 @@ export default function Admin() {
           </div>
 
           <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
-            <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">Бренды</h2>
+            <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">{t('admin_brands')}</h2>
             <form onSubmit={handleCreateBrand} className="flex gap-2 text-xs">
               <input
                 type="text"
                 required
-                placeholder="Название бренда"
+                placeholder={t('admin_brand_name_placeholder')}
                 value={newBrand}
                 onChange={(e) => setNewBrand(e.target.value)}
                 className="flex-1 p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
@@ -920,7 +942,7 @@ export default function Admin() {
                 <div key={b.id} className="flex justify-between items-center p-3 rounded-xl bg-light-bg dark:bg-dark-bg">
                   <span className="font-bold text-light-text-main dark:text-white">{b.name}</span>
                   <button onClick={() => handleDeleteBrand(b.id)} className="text-red-500 font-bold hover:underline">
-                    Удалить
+                    {t('delete')}
                   </button>
                 </div>
               ))}
@@ -934,37 +956,37 @@ export default function Admin() {
         <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl p-5 shadow-sm space-y-4">
           <div className="flex flex-wrap justify-between items-center gap-3">
             <h2 className="font-manrope font-bold text-base text-light-text-main dark:text-white">
-              Пользователи ({users.length})
+              {t('admin_tab_users')} ({users.length})
             </h2>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 loadUsers();
               }}
-              className="flex gap-2 text-xs"
+              className="flex flex-col sm:flex-row gap-2 text-xs w-full sm:w-auto"
             >
               <input
                 type="text"
-                placeholder="Поиск по имени или email..."
+                placeholder={t('admin_users_search_placeholder')}
                 value={userSearch}
                 onChange={(e) => setUserSearch(e.target.value)}
-                className="px-3 py-2 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
+                className="min-w-0 flex-1 sm:w-56 px-3 py-2 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
               />
-              <button type="submit" className="bg-primary text-white px-4 py-2 rounded-lg font-bold">
-                Найти
+              <button type="submit" className="bg-primary text-white px-4 py-2 rounded-lg font-bold whitespace-nowrap">
+                {t('find')}
               </button>
             </form>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto custom-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0">
+            <table className="w-full min-w-[640px] text-left text-xs border-collapse">
               <thead>
                 <tr className="border-b border-light-border dark:border-dark-border text-light-text-secondary uppercase text-[10px]">
-                  <th className="py-3 pr-3">Пользователь</th>
-                  <th className="py-3 pr-3">Телефон</th>
-                  <th className="py-3 pr-3">Роль</th>
-                  <th className="py-3 pr-3">Статус</th>
-                  <th className="py-3 text-right">Действие</th>
+                  <th className="py-3 pr-3">{t('admin_th_user')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_phone')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_role')}</th>
+                  <th className="py-3 pr-3">{t('admin_th_status')}</th>
+                  <th className="py-3 text-right">{t('admin_th_action')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -974,7 +996,7 @@ export default function Admin() {
                     <tr key={u.id} className="border-b border-light-border/50 dark:border-dark-border/50">
                       <td className="py-3 pr-3">
                         <div className="font-bold text-light-text-main dark:text-white">
-                          {u.name} {isSelf && <span className="text-[10px] text-primary">(вы)</span>}
+                          {u.name} {isSelf && <span className="text-[10px] text-primary">{t('you')}</span>}
                         </div>
                         <div className="text-[11px] text-light-text-secondary">{u.email}</div>
                       </td>
@@ -987,7 +1009,7 @@ export default function Admin() {
                           className="text-xs px-2 py-1 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg disabled:opacity-50"
                         >
                           {ROLES.map((r) => (
-                            <option key={r} value={r}>{r}</option>
+                            <option key={r} value={r}>{translateRole(r, t)}</option>
                           ))}
                         </select>
                       </td>
@@ -997,7 +1019,7 @@ export default function Admin() {
                             u.is_active ? 'bg-green-500/10 text-green-600' : 'bg-red-500/10 text-red-500'
                           }`}
                         >
-                          {u.is_active ? 'Активен' : 'Заблокирован'}
+                          {u.is_active ? t('admin_user_active') : t('admin_user_blocked')}
                         </span>
                       </td>
                       <td className="py-3 text-right">
@@ -1006,7 +1028,7 @@ export default function Admin() {
                           onClick={() => handleToggleActive(u.id)}
                           className="text-xs font-bold text-primary hover:underline disabled:opacity-40 disabled:cursor-not-allowed"
                         >
-                          {u.is_active ? 'Заблокировать' : 'Разблокировать'}
+                          {u.is_active ? t('admin_block_btn') : t('admin_unblock_btn')}
                         </button>
                       </td>
                     </tr>
@@ -1020,11 +1042,17 @@ export default function Admin() {
 
       {/* PRODUCT MODAL */}
       {productModalOpen && (
-        <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-          <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl">
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm"
+          onClick={() => setProductModalOpen(false)}
+        >
+          <div
+            className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto p-4 sm:p-6 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="flex justify-between items-center pb-3 border-b border-light-border dark:border-dark-border">
               <h3 className="font-manrope font-bold text-lg text-light-text-main dark:text-white">
-                {editingProductId ? `Редактировать: ${editingProductId}` : 'Новый товар'}
+                {editingProductId ? t('admin_modal_edit_product', { id: editingProductId }) : t('admin_modal_new_product')}
               </h3>
               <button onClick={() => setProductModalOpen(false)}>
                 <span className="material-symbols-outlined">close</span>
@@ -1034,7 +1062,7 @@ export default function Admin() {
             <form onSubmit={handleSaveProduct} className="space-y-3 text-xs">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold">Slug ID *</label>
+                  <label className="font-bold">{t('admin_field_slug')} *</label>
                   <input
                     type="text"
                     required
@@ -1046,7 +1074,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">Цена ($) *</label>
+                  <label className="font-bold">{t('admin_field_price')} *</label>
                   <input
                     type="number"
                     required
@@ -1058,7 +1086,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">Категория *</label>
+                  <label className="font-bold">{t('admin_field_category')} *</label>
                   <select
                     required
                     value={productForm.category_id}
@@ -1066,12 +1094,12 @@ export default function Admin() {
                     className="w-full p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
                   >
                     {categories.map((c) => (
-                      <option key={c.id} value={c.id}>{c.name}</option>
+                      <option key={c.id} value={c.id}>{translateCategory(c.key, c.name, t)}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold">Бренд *</label>
+                  <label className="font-bold">{t('admin_field_brand')} *</label>
                   <select
                     required
                     value={productForm.brand_id}
@@ -1084,7 +1112,7 @@ export default function Admin() {
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold">Название (EN) *</label>
+                  <label className="font-bold">{t('admin_field_name_en')} *</label>
                   <input
                     type="text"
                     required
@@ -1094,7 +1122,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">Название (RU)</label>
+                  <label className="font-bold">{t('admin_field_name_ru')}</label>
                   <input
                     type="text"
                     value={productForm.name_ru}
@@ -1103,7 +1131,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">Название (UZ)</label>
+                  <label className="font-bold">{t('admin_field_name_uz')}</label>
                   <input
                     type="text"
                     value={productForm.name_uz}
@@ -1112,19 +1140,19 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">Статус</label>
+                  <label className="font-bold">{t('admin_field_status')}</label>
                   <select
                     value={productForm.status}
                     onChange={(e) => setProductForm({ ...productForm, status: e.target.value })}
                     className="w-full p-2.5 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg"
                   >
                     {PRODUCT_STATUSES.map((s) => (
-                      <option key={s} value={s}>{s}</option>
+                      <option key={s} value={s}>{translateProductStatus(s, t)}</option>
                     ))}
                   </select>
                 </div>
                 <div>
-                  <label className="font-bold">Скидка (%)</label>
+                  <label className="font-bold">{t('admin_field_discount')}</label>
                   <input
                     type="number"
                     min="0"
@@ -1137,7 +1165,7 @@ export default function Admin() {
               </div>
 
               <div>
-                <label className="font-bold">Описание (базовое / RU)</label>
+                <label className="font-bold">{t('admin_field_desc_base')}</label>
                 <textarea
                   rows={2}
                   value={productForm.desc}
@@ -1150,7 +1178,7 @@ export default function Admin() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold">Описание (UZ)</label>
+                  <label className="font-bold">{t('admin_field_desc_uz')}</label>
                   <textarea
                     rows={2}
                     value={productForm.desc_uz}
@@ -1159,7 +1187,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">Описание (EN)</label>
+                  <label className="font-bold">{t('admin_field_desc_en')}</label>
                   <textarea
                     rows={2}
                     value={productForm.desc_en}
@@ -1171,7 +1199,7 @@ export default function Admin() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                 <div>
-                  <label className="font-bold">URL изображения *</label>
+                  <label className="font-bold">{t('admin_field_image')} *</label>
                   <input
                     type="text"
                     required
@@ -1181,7 +1209,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">URL доп. изображения (image2)</label>
+                  <label className="font-bold">{t('admin_field_image2')}</label>
                   <input
                     type="text"
                     value={productForm.image2}
@@ -1191,7 +1219,7 @@ export default function Admin() {
                   />
                 </div>
                 <div className="sm:col-span-2">
-                  <label className="font-bold block mb-1">Или загрузить основное фото</label>
+                  <label className="font-bold block mb-1">{t('admin_field_upload_image')}</label>
                   <input
                     type="file"
                     accept="image/png,image/jpeg,image/webp"
@@ -1204,7 +1232,7 @@ export default function Admin() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="font-bold">Цвета (через запятую)</label>
+                  <label className="font-bold">{t('admin_field_colors')}</label>
                   <input
                     type="text"
                     value={productForm.colors}
@@ -1213,7 +1241,7 @@ export default function Admin() {
                   />
                 </div>
                 <div>
-                  <label className="font-bold">HEX цветов (через запятую)</label>
+                  <label className="font-bold">{t('admin_field_color_hex')}</label>
                   <input
                     type="text"
                     value={productForm.color_hex}
@@ -1230,7 +1258,7 @@ export default function Admin() {
                     checked={productForm.in_stock}
                     onChange={(e) => setProductForm({ ...productForm, in_stock: e.target.checked })}
                   />
-                  В наличии
+                  {t('admin_field_in_stock')}
                 </label>
                 <label className="flex items-center gap-2 font-bold">
                   <input
@@ -1238,7 +1266,7 @@ export default function Admin() {
                     checked={productForm.is_best_seller}
                     onChange={(e) => setProductForm({ ...productForm, is_best_seller: e.target.checked })}
                   />
-                  Хит продаж
+                  {t('admin_field_best_seller')}
                 </label>
               </div>
 
@@ -1248,10 +1276,10 @@ export default function Admin() {
                   onClick={() => setProductModalOpen(false)}
                   className="px-4 py-2 rounded-lg border border-light-border dark:border-dark-border font-bold"
                 >
-                  Отмена
+                  {t('cancel')}
                 </button>
                 <button type="submit" className="px-5 py-2 rounded-lg bg-primary text-white font-bold shadow-md">
-                  Сохранить
+                  {t('save')}
                 </button>
               </div>
             </form>

@@ -55,16 +55,16 @@ export default function ProductCard({ product }) {
         />
 
         {hasDiscount && (
-          <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5">
+          <div className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 flex flex-col gap-1.5">
             <span className="bg-red-500 text-white text-[9px] font-extrabold px-2.5 py-1 rounded-full uppercase tracking-wider shadow-sm">
-              -{discountPercent}% OFF
+              {t('discount_off', { percent: discountPercent })}
             </span>
           </div>
         )}
 
         <button
           onClick={handleFav}
-          className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-white/80 dark:bg-dark-surface/85 backdrop-blur-md flex items-center justify-center shadow-md active:scale-90 transition-all hover:bg-white dark:hover:bg-dark-surface text-light-text-main dark:text-white"
+          className="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 w-9 h-9 rounded-full bg-white/85 dark:bg-dark-surface/85 backdrop-blur-md flex items-center justify-center shadow-md active:scale-90 transition-all hover:bg-white dark:hover:bg-dark-surface text-light-text-main dark:text-white"
         >
           <span
             className={`material-symbols-outlined text-lg ${
@@ -99,12 +99,12 @@ export default function ProductCard({ product }) {
             title={t('buy_one_click')}
           >
             <span className="material-symbols-outlined text-sm">bolt</span>
-            <span>1 клик</span>
+            <span>{t('one_click_short')}</span>
           </button>
         </div>
       </Link>
 
-      <div className="p-4 md:p-5 flex flex-col flex-grow justify-between gap-3">
+      <div className="p-3.5 sm:p-4 md:p-5 flex flex-col flex-grow justify-between gap-3">
         <div className="space-y-1">
           <span className="text-[9px] uppercase font-extrabold text-light-text-secondary dark:text-dark-accent tracking-widest">
             {categoryKey ? t(`cat_${categoryKey}`) : product.category}
@@ -124,7 +124,7 @@ export default function ProductCard({ product }) {
 
         <div className="pt-3 border-t border-light-border/60 dark:border-dark-border/40 flex justify-between items-center gap-2">
           <div className="flex items-baseline gap-1.5 flex-wrap">
-            <span className="font-manrope font-extrabold text-base md:text-lg text-primary dark:text-dark-primary tracking-tight">
+            <span className="font-manrope font-extrabold text-sm sm:text-base md:text-lg text-primary dark:text-dark-primary tracking-tight">
               ${Number(product.price).toLocaleString('en-US', { minimumFractionDigits: 2 })}
             </span>
             {hasDiscount && (
@@ -145,7 +145,7 @@ export default function ProductCard({ product }) {
         <div className="md:hidden flex gap-2">
           <button
             onClick={handleAdd}
-            className={`flex-1 py-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-all ${
+            className={`flex-1 min-h-[40px] py-2.5 px-2 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-95 transition-all ${
               added
                 ? 'bg-green-600 text-white animate-pulse'
                 : 'bg-light-bg dark:bg-dark-bg text-primary dark:text-dark-primary border border-light-border dark:border-dark-border'
@@ -159,7 +159,7 @@ export default function ProductCard({ product }) {
           <button
             type="button"
             onClick={() => setQuickOpen(true)}
-            className="px-3 py-2.5 rounded-lg text-xs font-bold border border-primary/40 text-primary dark:text-dark-primary flex items-center justify-center"
+            className="min-h-[40px] px-3 py-2.5 rounded-lg text-xs font-bold border border-primary/40 text-primary dark:text-dark-primary flex items-center justify-center shrink-0"
             title={t('buy_one_click')}
           >
             <span className="material-symbols-outlined text-sm">bolt</span>

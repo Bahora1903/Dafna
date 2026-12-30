@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 
 export default function Register() {
   const { register } = useAuth();
+  const { t } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
 
@@ -23,15 +25,15 @@ export default function Register() {
     setError('');
 
     if (form.name.trim().length < 2) {
-      setError('Имя должно содержать минимум 2 символа.');
+      setError(t('register_err_name'));
       return;
     }
     if (form.password.length < 6) {
-      setError('Пароль должен содержать минимум 6 символов.');
+      setError(t('register_err_password_len'));
       return;
     }
     if (form.password !== form.password_confirm) {
-      setError('Пароли не совпадают.');
+      setError(t('register_err_password_match'));
       return;
     }
 
@@ -44,10 +46,10 @@ export default function Register() {
         password: form.password,
         password_confirm: form.password_confirm,
       });
-      showToast(`Аккаунт создан! Добро пожаловать, ${user.name}!`, 'success');
+      showToast(t('register_success_toast', { name: user.name }), 'success');
       navigate('/profile', { replace: true });
     } catch (err) {
-      setError(err.message || 'Не удалось создать аккаунт.');
+      setError(err.message || t('register_err_submit'));
     } finally {
       setSubmitting(false);
     }
@@ -55,16 +57,16 @@ export default function Register() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-12 md:py-16">
-      <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-3xl p-8 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:text-dark-primary flex items-center justify-center mx-auto">
             <span className="material-symbols-outlined text-2xl">person_add</span>
           </div>
           <h1 className="font-manrope font-extrabold text-2xl text-light-text-main dark:text-white">
-            Регистрация
+            {t('register_title')}
           </h1>
           <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary">
-            Создайте аккаунт Dafna для покупок и отслеживания заказов
+            {t('register_sub')}
           </p>
         </div>
 
@@ -77,21 +79,21 @@ export default function Register() {
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div className="space-y-1">
             <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-              Полное имя *
+              {t('register_name_label')} *
             </label>
             <input
               type="text"
               required
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              placeholder="Али Валиев"
+              placeholder={t('register_name_placeholder')}
               className="w-full p-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-light-text-main dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40"
             />
           </div>
 
           <div className="space-y-1">
             <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-              Email *
+              {t('register_email_label')} *
             </label>
             <input
               type="email"
@@ -105,7 +107,7 @@ export default function Register() {
 
           <div className="space-y-1">
             <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-              Телефон
+              {t('register_phone_label')}
             </label>
             <input
               type="tel"
@@ -119,7 +121,7 @@ export default function Register() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-1">
               <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-                Пароль *
+                {t('register_password_label')} *
               </label>
               <input
                 type="password"
@@ -127,14 +129,14 @@ export default function Register() {
                 minLength={6}
                 value={form.password}
                 onChange={(e) => setForm({ ...form, password: e.target.value })}
-                placeholder="Мин. 6 символов"
+                placeholder={t('register_password_placeholder')}
                 className="w-full p-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-light-text-main dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
             </div>
 
             <div className="space-y-1">
               <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-                Повтор пароля *
+                {t('register_confirm_label')} *
               </label>
               <input
                 type="password"
@@ -142,7 +144,7 @@ export default function Register() {
                 minLength={6}
                 value={form.password_confirm}
                 onChange={(e) => setForm({ ...form, password_confirm: e.target.value })}
-                placeholder="Повторите пароль"
+                placeholder={t('register_confirm_placeholder')}
                 className="w-full p-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-light-text-main dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/40"
               />
             </div>
@@ -156,14 +158,14 @@ export default function Register() {
             {submitting && (
               <span className="material-symbols-outlined animate-spin text-base">progress_activity</span>
             )}
-            <span>Создать аккаунт</span>
+            <span>{t('register_btn')}</span>
           </button>
         </form>
 
         <p className="text-center text-xs text-light-text-secondary dark:text-dark-text-secondary">
-          Уже есть аккаунт?{' '}
+          {t('register_have_account')}{' '}
           <Link to="/login" className="text-primary dark:text-dark-primary font-bold hover:underline">
-            Войти
+            {t('register_login_link')}
           </Link>
         </p>
       </div>

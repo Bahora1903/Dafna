@@ -19,7 +19,7 @@ function normalizeServerCart(data) {
 
 export const CartProvider = ({ children }) => {
   const { isAuthenticated } = useAuth();
-  const { currentLang } = useLanguage();
+  const { currentLang, t } = useLanguage();
   const { showToast } = useToast();
 
   const [cartItems, setCartItems] = useState(() => {
@@ -110,7 +110,7 @@ export const CartProvider = ({ children }) => {
         );
         setCartItems(normalizeServerCart(data));
       } catch (err) {
-        showToast(err.message || 'Не удалось добавить товар в корзину', 'error');
+        showToast(err.message || t('err_cart_add'), 'error');
       }
       return;
     }
@@ -138,7 +138,7 @@ export const CartProvider = ({ children }) => {
           const data = await commerceApi.deleteCartItem(target.cartItemId, currentLang);
           setCartItems(normalizeServerCart(data));
         } catch (err) {
-          showToast(err.message || 'Ошибка удаления из корзины', 'error');
+          showToast(err.message || t('err_cart_remove'), 'error');
         }
         return;
       }
@@ -162,7 +162,7 @@ export const CartProvider = ({ children }) => {
           const data = await commerceApi.updateCartItem(target.cartItemId, quantity, currentLang);
           setCartItems(normalizeServerCart(data));
         } catch (err) {
-          showToast(err.message || 'Ошибка обновления количества', 'error');
+          showToast(err.message || t('err_cart_update'), 'error');
         }
         return;
       }

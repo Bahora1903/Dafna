@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, Query, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
@@ -60,15 +60,20 @@ def compare_products(
     ids: str = Query(..., description="Comma-separated product IDs"),
     lang: str = Query(default="ru", pattern=r"^(ru|uz|en)$"),
     db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_optional_user),
 ):
     id_list = [pid.strip() for pid in ids.split(",") if pid.strip()]
     if not id_list:
         return []
-    rows = db.scalars(
+    is_staff = current_user is not None and current_user.role in (UserRole.ADMIN, UserRole.MANAGER)
+    stmt = (
         select(Product)
         .options(joinedload(Product.category), joinedload(Product.brand))
         .where(Product.id.in_(id_list))
-    ).all()
+    )
+    if not is_staff:
+        stmt = stmt.where(Product.status != ProductStatus.DRAFT)
+    rows = db.scalars(stmt).all()
     by_id = {p.id: catalog_service.serialize_product(p, lang=lang) for p in rows}
     return [by_id[pid] for pid in id_list if pid in by_id]
 
@@ -78,8 +83,15 @@ def get_product(
     product_id: str,
     lang: str = Query(default="ru", pattern=r"^(ru|uz|en)$"),
     db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_optional_user),
 ):
     product = catalog_service.get_product_or_404(db, product_id)
+    is_staff = current_user is not None and current_user.role in (UserRole.ADMIN, UserRole.MANAGER)
+    if product.status == ProductStatus.DRAFT and not is_staff:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Product '{product_id}' not found",
+        )
     return catalog_service.serialize_product(product, lang=lang)
 
 

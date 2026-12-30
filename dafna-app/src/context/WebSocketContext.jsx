@@ -1,12 +1,15 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { getAccessToken, getWsUrl } from '../api/client';
 import { useAuth } from './AuthContext';
+import { useLanguage } from './LanguageContext';
 import { useToast } from './ToastContext';
+import { translateOrderStatus } from '../utils/i18nHelpers';
 
 const WebSocketContext = createContext();
 
 export const WebSocketProvider = ({ children }) => {
   const { user, isAuthenticated } = useAuth();
+  const { t } = useLanguage();
   const { showToast } = useToast();
   const [connected, setConnected] = useState(false);
   const [lastEvent, setLastEvent] = useState(null);
@@ -58,14 +61,33 @@ export const WebSocketProvider = ({ children }) => {
           setLastEvent(data);
 
           if (data.event === 'order_created') {
-            showToast(`Новый заказ #${data.order_num} ($${Number(data.total_amount || 0).toFixed(2)})`, 'success');
+            showToast(
+              t('ws_order_created', {
+                orderNum: data.order_num,
+                amount: Number(data.total_amount || 0).toFixed(2),
+              }),
+              'success'
+            );
           } else if (data.event === 'order_status_updated') {
             const src = data.source === 'telegram' ? ' (Telegram)' : '';
-            showToast(`Заказ #${data.order_num}: статус изменён на «${data.status}»${src}`, 'info');
+            showToast(
+              t('ws_order_status_updated', {
+                orderNum: data.order_num,
+                status: translateOrderStatus(data.status, t),
+                source: src,
+              }),
+              'info'
+            );
           } else if (data.event === 'quick_order_created') {
-            showToast(`Заявка «1 клик»: ${data.product_name} (${data.customer_name})`, 'success');
+            showToast(
+              t('ws_quick_order_created', {
+                product: data.product_name,
+                customer: data.customer_name,
+              }),
+              'success'
+            );
           } else if (data.event === 'b2b_request_created') {
-            showToast(`Новая B2B-заявка от ${data.company}`, 'success');
+            showToast(t('ws_b2b_request_created', { company: data.company }), 'success');
           }
 
           subscribersRef.current.forEach((fn) => {
@@ -108,7 +130,7 @@ export const WebSocketProvider = ({ children }) => {
       }
       setConnected(false);
     };
-  }, [isAuthenticated, userId, showToast]);
+  }, [isAuthenticated, userId, showToast, t]);
 
   return (
     <WebSocketContext.Provider value={{ connected, lastEvent, subscribe }}>

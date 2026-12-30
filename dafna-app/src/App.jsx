@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
 // Context Providers
 import { ThemeProvider } from './context/ThemeContext';
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
 import { ToastProvider } from './context/ToastContext';
 import { AuthProvider } from './context/AuthContext';
 import { WebSocketProvider } from './context/WebSocketContext';
@@ -38,14 +38,15 @@ import NotFound from './pages/NotFound';
 const Admin = lazy(() => import('./pages/Admin'));
 
 function AppContent() {
+  const { t } = useLanguage();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-light-bg dark:bg-dark-bg text-on-surface dark:text-dark-text-main flex flex-col font-inter">
+    <div className="min-h-screen w-full overflow-x-clip bg-light-bg dark:bg-dark-bg text-light-text-main dark:text-dark-text-main flex flex-col font-inter">
       <Header onOpenSidebar={() => setSidebarOpen(true)} />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-      <main className="flex-grow pt-28 md:pt-36 pb-20 md:pb-0">
+      <main className="flex-grow min-w-0 pt-[128px] md:pt-[124px] xl:pt-[134px] pb-24 md:pb-0">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/catalog" element={<Catalog />} />
@@ -94,7 +95,7 @@ function AppContent() {
                 <Suspense
                   fallback={
                     <div className="min-h-[50vh] flex items-center justify-center text-xs font-bold text-light-text-secondary">
-                      Загрузка панели администратора...
+                      {t('admin_loading')}
                     </div>
                   }
                 >

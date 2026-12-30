@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ordersApi } from '../api/endpoints';
 import { useLanguage } from '../context/LanguageContext';
 import { useWebSocket } from '../context/WebSocketContext';
+import { translateEta, translateOrderStatus } from '../utils/i18nHelpers';
 
 export default function Delivery() {
   const { t } = useLanguage();
@@ -23,7 +24,7 @@ export default function Delivery() {
       setTrackResult(data);
     } catch (err) {
       setTrackResult(null);
-      setTrackError(err.message || 'Заказ не найден');
+      setTrackError(err.message || t('err_order_not_found'));
     } finally {
       setTracking(false);
     }
@@ -82,7 +83,7 @@ export default function Delivery() {
       </div>
 
       {/* Live Order Tracker */}
-      <div className="bg-white dark:bg-dark-card p-8 rounded-3xl max-w-xl mx-auto space-y-4 border border-light-border dark:border-dark-border shadow-sm">
+      <div className="bg-white dark:bg-dark-card p-5 sm:p-8 rounded-3xl max-w-xl mx-auto space-y-4 border border-light-border dark:border-dark-border shadow-sm">
         <h3 className="font-manrope font-bold text-lg text-center">{t('tracking_card')}</h3>
         <p className="text-xs text-light-text-secondary text-center">{t('delivery_tracker_sub')}</p>
         <form
@@ -90,19 +91,19 @@ export default function Delivery() {
             e.preventDefault();
             handleTrack();
           }}
-          className="flex gap-2 max-w-sm mx-auto"
+          className="flex flex-col sm:flex-row gap-2 max-w-sm mx-auto"
         >
           <input
             type="text"
             value={trackInput}
             onChange={(e) => setTrackInput(e.target.value)}
-            placeholder="AZ-90412"
-            className="flex-1 px-4 py-2.5 rounded-lg text-xs bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border"
+            placeholder={t('delivery_tracker_placeholder')}
+            className="flex-1 min-w-0 px-4 py-2.5 rounded-lg text-xs bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border"
           />
           <button
             type="submit"
             disabled={tracking}
-            className="bg-primary text-white px-5 rounded-lg font-bold text-xs shadow-md disabled:bg-slate-400"
+            className="bg-primary text-white px-5 py-2.5 min-h-[42px] rounded-lg font-bold text-xs shadow-md disabled:bg-slate-400 whitespace-nowrap"
           >
             {tracking ? '...' : t('delivery_track_btn')}
           </button>
@@ -115,19 +116,19 @@ export default function Delivery() {
         {trackResult && (
           <div className="p-4 rounded-2xl bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs grid grid-cols-2 gap-3">
             <div>
-              <span className="text-light-text-secondary block">Заказ</span>
+              <span className="text-light-text-secondary block">{t('track_order_label')}</span>
               <span className="font-bold">#{trackResult.order_num}</span>
             </div>
             <div>
-              <span className="text-light-text-secondary block">Статус</span>
-              <span className="font-bold uppercase text-primary">{trackResult.status}</span>
+              <span className="text-light-text-secondary block">{t('track_status_label')}</span>
+              <span className="font-bold uppercase text-primary">{translateOrderStatus(trackResult.status, t)}</span>
             </div>
             <div>
-              <span className="text-light-text-secondary block">Доставка</span>
-              <span className="font-bold">{trackResult.estimated_delivery}</span>
+              <span className="text-light-text-secondary block">{t('track_delivery_label')}</span>
+              <span className="font-bold">{translateEta(trackResult.estimated_delivery, trackResult.shipping_method, t)}</span>
             </div>
             <div>
-              <span className="text-light-text-secondary block">Сумма</span>
+              <span className="text-light-text-secondary block">{t('track_total_label')}</span>
               <span className="font-bold">${Number(trackResult.total_amount).toFixed(2)}</span>
             </div>
           </div>
@@ -140,7 +141,7 @@ export default function Delivery() {
           <div key={idx} className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-xl overflow-hidden shadow-sm">
             <button
               onClick={() => setOpenFaq((prev) => (prev === idx ? null : idx))}
-              className="w-full p-4 text-left font-bold text-xs md:text-sm flex justify-between items-center bg-light-bg dark:bg-dark-card"
+              className="w-full p-4 text-left font-bold text-xs md:text-sm flex justify-between items-center gap-3 bg-light-bg dark:bg-dark-card"
             >
               <span>{faq.q}</span>
               <span className={`material-symbols-outlined transition-transform text-sm ${openFaq === idx ? 'rotate-180' : ''}`}>

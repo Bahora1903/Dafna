@@ -29,17 +29,17 @@ export default function NotFound() {
         </p>
       </div>
 
-      <div className="flex gap-4 pt-2">
+      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 w-full sm:w-auto">
         <Link 
           to="/"
-          className="bg-primary dark:bg-dark-primary text-white py-3 px-8 rounded-lg font-bold text-xs shadow-md hover:translate-y-[-1px] transition-all active:scale-95 flex items-center gap-2"
+          className="bg-primary dark:bg-dark-primary text-white py-3 px-8 rounded-lg font-bold text-xs shadow-md hover:translate-y-[-1px] transition-all active:scale-95 flex items-center justify-center gap-2"
         >
           <span className="material-symbols-outlined text-sm">home</span>
           {t('back_home')}
         </Link>
         <Link 
           to="/catalog"
-          className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border text-light-text-main dark:text-white py-3 px-8 rounded-lg font-bold text-xs hover:bg-light-bg dark:hover:bg-dark-bg transition-all flex items-center gap-2"
+          className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border text-light-text-main dark:text-white py-3 px-8 rounded-lg font-bold text-xs hover:bg-light-bg dark:hover:bg-dark-bg transition-all flex items-center justify-center gap-2"
         >
           <span className="material-symbols-outlined text-sm">grid_view</span>
           {t('all_categories')}

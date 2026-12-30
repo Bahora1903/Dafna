@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { resolveImageUrl } from '../api/client';
 import { catalogApi } from '../api/endpoints';
@@ -22,6 +22,24 @@ export default function Header({ onOpenSidebar }) {
   const [suggestions, setSuggestions] = useState([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [langDropdown, setLangDropdown] = useState(false);
+  const langRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (langRef.current && !langRef.current.contains(e.target)) {
+        setLangDropdown(false);
+      }
+    };
+    const handleEsc = (e) => {
+      if (e.key === 'Escape') setLangDropdown(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 30);
@@ -68,49 +86,49 @@ export default function Header({ onOpenSidebar }) {
           scrolled ? 'h-0 overflow-hidden opacity-0 pointer-events-none' : 'opacity-100'
         }`}
       >
-        <div className="max-w-[1320px] mx-auto px-margin-desktop flex justify-between items-center text-xs text-light-text-secondary dark:text-dark-text-secondary font-medium">
-          <div className="flex items-center gap-4">
+        <div className="max-w-[1320px] mx-auto px-4 lg:px-margin-desktop flex justify-between items-center gap-4 text-xs text-light-text-secondary dark:text-dark-text-secondary font-medium">
+          <div className="flex items-center gap-3 lg:gap-4 min-w-0">
             <a
               href="tel:1408"
-              className="flex items-center gap-1.5 hover:text-primary dark:hover:text-dark-primary transition-colors"
+              className="flex items-center gap-1.5 hover:text-primary dark:hover:text-dark-primary transition-colors whitespace-nowrap"
             >
               <span className="material-symbols-outlined text-sm">call</span>
               <span className="font-bold">1408</span>
             </a>
-            <span className="opacity-30">|</span>
-            <span className="flex items-center gap-1.5 opacity-80">
+            <span className="opacity-30 hidden lg:inline">|</span>
+            <span className="hidden lg:flex items-center gap-1.5 opacity-80 whitespace-nowrap">
               <span className="material-symbols-outlined text-sm">schedule</span>
-              <span>Mon - Sun: 09:00 - 20:00</span>
+              <span>{t('work_hours')}</span>
             </span>
             <span className="opacity-30">|</span>
             <a
               href="https://t.me/dafna_uz"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1.5 hover:text-primary dark:hover:text-dark-primary transition-colors"
+              className="flex items-center gap-1.5 hover:text-primary dark:hover:text-dark-primary transition-colors whitespace-nowrap"
               title="Telegram"
             >
               <span className="font-bold">@dafna_uz</span>
             </a>
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 lg:gap-6 shrink-0">
             {isAdmin && (
               <Link
                 to="/admin"
-                className="text-primary dark:text-dark-primary font-extrabold hover:underline flex items-center gap-1"
+                className="text-primary dark:text-dark-primary font-extrabold hover:underline flex items-center gap-1 whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-sm">admin_panel_settings</span>
-                Admin
+                {t('nav_admin')}
               </Link>
             )}
-            <Link to="/delivery" className="hover:text-primary dark:hover:text-dark-primary transition-colors">
+            <Link to="/delivery" className="hover:text-primary dark:hover:text-dark-primary transition-colors whitespace-nowrap">
               {t('delivery_service_title')}
             </Link>
-            <Link to="/about" className="hover:text-primary dark:hover:text-dark-primary transition-colors">
+            <Link to="/about" className="hover:text-primary dark:hover:text-dark-primary transition-colors whitespace-nowrap">
               {t('blog_tab')}
             </Link>
 
-            <div className="relative">
+            <div className="relative" ref={langRef}>
               <button
                 onClick={() => setLangDropdown(!langDropdown)}
                 className="flex items-center gap-0.5 hover:text-primary dark:hover:text-dark-primary font-bold uppercase transition-colors"
@@ -153,40 +171,42 @@ export default function Header({ onOpenSidebar }) {
       </div>
 
       {/* Main Row */}
-      <div className="h-16 md:h-20 max-w-[1320px] mx-auto px-4 md:px-margin-desktop flex items-center justify-between gap-4">
-        <div className="flex items-center gap-4">
+      <div className="h-14 sm:h-16 md:h-18 xl:h-20 max-w-[1320px] mx-auto px-3 sm:px-4 lg:px-margin-desktop flex items-center justify-between gap-2 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-3 shrink-0">
           <button
+            type="button"
             onClick={onOpenSidebar}
-            className="md:hidden flex flex-col gap-1.5 w-6 focus:outline-none"
+            aria-label={t('all_categories')}
+            className="xl:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5 rounded-lg hover:bg-light-border/40 dark:hover:bg-dark-border/40 focus:outline-none shrink-0"
           >
-            <span className="block w-full h-0.5 bg-light-text-main dark:bg-dark-text-main" />
-            <span className="block w-full h-0.5 bg-light-text-main dark:bg-dark-text-main" />
-            <span className="block w-full h-0.5 bg-light-text-main dark:bg-dark-text-main" />
+            <span className="block w-5 h-0.5 bg-light-text-main dark:bg-dark-text-main rounded-full" />
+            <span className="block w-5 h-0.5 bg-light-text-main dark:bg-dark-text-main rounded-full" />
+            <span className="block w-5 h-0.5 bg-light-text-main dark:bg-dark-text-main rounded-full" />
           </button>
-          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity">
-            <Logo className="h-9 md:h-12 w-auto" />
+          <Link to="/" className="flex items-center hover:opacity-90 transition-opacity shrink-0">
+            <Logo className="h-7 sm:h-9 xl:h-11 w-auto" />
           </Link>
         </div>
 
-        <nav className="hidden md:flex items-center gap-6 lg:gap-8">
+        <nav className="hidden xl:flex items-center gap-5 2xl:gap-7 min-w-0">
           {[
             { to: '/catalog', label: t('all_categories') },
             { to: '/delivery', label: t('delivery_tab') },
-            { to: '/b2b', label: 'B2B' },
+            { to: '/b2b', label: t('nav_b2b') },
             { to: '/about', label: t('blog_tab') },
             { to: '/compare', label: t('compare_title') },
           ].map((link) => (
             <Link
               key={link.to}
               to={link.to}
-              className="text-light-text-main dark:text-dark-text-main hover:text-primary dark:hover:text-dark-primary font-bold text-xs uppercase tracking-wider transition-all duration-200 hover:-translate-y-0.5"
+              className="text-light-text-main dark:text-dark-text-main hover:text-primary dark:hover:text-dark-primary font-bold text-xs uppercase tracking-wider whitespace-nowrap transition-all duration-200 hover:-translate-y-0.5"
             >
               {link.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden md:block relative flex-1 max-w-xs lg:max-w-sm">
+        <div className="hidden md:block relative flex-1 min-w-0 max-w-md xl:max-w-xs 2xl:max-w-sm">
           <form
             onSubmit={handleSearchSubmit}
             className="flex items-center bg-[#E5E7EB]/40 dark:bg-dark-card px-4 py-2.5 rounded-full border border-transparent focus-within:border-primary/40 dark:focus-within:border-dark-primary/40 transition-all duration-300"
@@ -233,16 +253,16 @@ export default function Header({ onOpenSidebar }) {
                   </Link>
                 ))
               ) : (
-                <div className="p-4 text-center text-xs text-light-text-secondary">No items found</div>
+                <div className="p-4 text-center text-xs text-light-text-secondary">{t('no_items_found')}</div>
               )}
             </div>
           )}
         </div>
 
-        <div className="flex items-center gap-2 sm:gap-3 text-light-text-main dark:text-dark-text-main">
+        <div className="flex items-center gap-0.5 sm:gap-2 shrink-0 text-light-text-main dark:text-dark-text-main">
           <button
             onClick={toggleTheme}
-            className="md:hidden flex items-center justify-center p-2.5 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full transition-all"
+            className="md:hidden w-9 h-9 flex items-center justify-center hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full transition-all"
           >
             <span className="material-symbols-outlined text-lg">
               {theme === 'dark' ? 'light_mode' : 'dark_mode'}
@@ -251,8 +271,8 @@ export default function Header({ onOpenSidebar }) {
 
           <Link
             to="/favorites"
-            className="relative p-2.5 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full flex items-center justify-center transition-all"
-            title="Wishlist"
+            className="relative w-9 h-9 sm:w-10 sm:h-10 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full flex items-center justify-center transition-all"
+            title={t('nav_wishlist')}
           >
             <span className="material-symbols-outlined text-xl">favorite</span>
             {favorites.length > 0 && (
@@ -264,8 +284,8 @@ export default function Header({ onOpenSidebar }) {
 
           <Link
             to="/checkout"
-            className="relative p-2.5 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full flex items-center justify-center transition-all"
-            title="Cart"
+            className="relative w-9 h-9 sm:w-10 sm:h-10 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full flex items-center justify-center transition-all"
+            title={t('nav_cart')}
           >
             <span className="material-symbols-outlined text-xl">shopping_cart</span>
             {cartCount > 0 && (
@@ -277,14 +297,14 @@ export default function Header({ onOpenSidebar }) {
 
           <Link
             to={isAuthenticated ? '/profile' : '/login'}
-            className="flex items-center gap-1.5 p-2 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full transition-all"
+            className="flex items-center gap-1.5 min-w-[36px] h-9 sm:h-10 px-1.5 sm:px-2 hover:bg-light-border/40 dark:hover:bg-dark-border/40 rounded-full transition-all justify-center"
             title={isAuthenticated ? user?.name : t('login')}
           >
             <span className="material-symbols-outlined text-xl">
               {isAuthenticated ? 'account_circle' : 'login'}
             </span>
             {!isAuthenticated && (
-              <span className="hidden lg:inline text-xs font-bold">{t('login')}</span>
+              <span className="hidden lg:inline text-xs font-bold whitespace-nowrap">{t('login')}</span>
             )}
           </Link>
         </div>

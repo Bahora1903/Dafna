@@ -1,3 +1,5 @@
+import { translations } from '../data/translations';
+
 const RAW_BASE = (import.meta.env.VITE_API_URL || 'http://localhost:8000').replace(/\/+$/, '');
 export const API_ORIGIN = RAW_BASE;
 export const API_V1_BASE = `${RAW_BASE}/api/v1`;
@@ -71,11 +73,16 @@ async function performRefresh() {
   const refreshToken = getRefreshToken();
   if (!refreshToken) return null;
 
-  const res = await fetch(`${API_V1_BASE}/auth/refresh`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refresh_token: refreshToken }),
-  });
+  let res;
+  try {
+    res = await fetch(`${API_V1_BASE}/auth/refresh`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ refresh_token: refreshToken }),
+    });
+  } catch {
+    return null;
+  }
 
   if (!res.ok) {
     clearAuthTokens();
@@ -109,6 +116,16 @@ function extractErrorMessage(data, fallback) {
   return fallback;
 }
 
+function getNetworkErrorMessage() {
+  try {
+    const lang = localStorage.getItem('language') || 'ru';
+    const dict = translations[lang] || translations.ru;
+    return dict.err_network || translations.ru.err_network;
+  } catch {
+    return translations.ru.err_network;
+  }
+}
+
 export async function apiRequest(
   path,
   { method = 'GET', body, params, headers = {}, auth = true, isFormData = false, _retry = false } = {}
@@ -133,11 +150,16 @@ export async function apiRequest(
     if (token) reqHeaders.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(url, {
-    method,
-    headers: reqHeaders,
-    body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
-  });
+  let res;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: reqHeaders,
+      body: body === undefined ? undefined : isFormData ? body : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(getNetworkErrorMessage(), 0, null);
+  }
 
   if (res.status === 401 && auth && !_retry && !path.startsWith('/auth/login') && !path.startsWith('/auth/refresh')) {
     if (!refreshPromise) {

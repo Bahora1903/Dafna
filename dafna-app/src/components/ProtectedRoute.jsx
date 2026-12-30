@@ -1,9 +1,12 @@
 import React from 'react';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
+import { translateRole } from '../utils/i18nHelpers';
 
 export default function ProtectedRoute({ children, allowedRoles = null }) {
   const { user, loading, isAuthenticated } = useAuth();
+  const { t } = useLanguage();
   const location = useLocation();
 
   if (loading) {
@@ -13,7 +16,7 @@ export default function ProtectedRoute({ children, allowedRoles = null }) {
           <span className="material-symbols-outlined animate-spin text-primary text-2xl">
             progress_activity
           </span>
-          <span>Загрузка...</span>
+          <span>{t('loading')}</span>
         </div>
       </div>
     );
@@ -30,23 +33,23 @@ export default function ProtectedRoute({ children, allowedRoles = null }) {
           <span className="material-symbols-outlined text-4xl">block</span>
         </div>
         <h1 className="font-manrope font-extrabold text-3xl text-light-text-main dark:text-white">
-          403 — Доступ запрещён
+          {t('access_denied_title')}
         </h1>
         <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary leading-relaxed">
-          У вашей роли (<strong>{user.role}</strong>) нет прав для доступа к этому разделу.
+          {t('access_denied_desc', { role: translateRole(user.role, t) })}
         </p>
         <div className="flex justify-center gap-3 pt-2">
           <Link
             to="/"
             className="bg-primary text-white px-6 py-2.5 rounded-lg font-bold text-xs shadow-md"
           >
-            На главную
+            {t('go_home')}
           </Link>
           <Link
             to="/profile"
             className="border border-light-border dark:border-dark-border px-6 py-2.5 rounded-lg font-bold text-xs text-light-text-main dark:text-white"
           >
-            В профиль
+            {t('go_profile')}
           </Link>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useLanguage } from '../context/LanguageContext';
 import { useToast } from '../context/ToastContext';
 
 export default function Login() {
   const { login } = useAuth();
+  const { t } = useLanguage();
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
@@ -19,20 +21,20 @@ export default function Login() {
     e.preventDefault();
     setError('');
     if (!email.trim() || !password) {
-      setError('Введите email и пароль.');
+      setError(t('login_err_empty'));
       return;
     }
     setSubmitting(true);
     try {
       const loggedUser = await login(email.trim(), password);
-      showToast(`Добро пожаловать, ${loggedUser.name}!`, 'success');
+      showToast(t('login_welcome_toast', { name: loggedUser.name }), 'success');
       if (loggedUser.role === 'admin' && nextPath === '/') {
         navigate('/admin', { replace: true });
       } else {
         navigate(nextPath, { replace: true });
       }
     } catch (err) {
-      setError(err.message || 'Неверный email или пароль.');
+      setError(err.message || t('login_err_invalid'));
     } finally {
       setSubmitting(false);
     }
@@ -40,16 +42,16 @@ export default function Login() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-12 md:py-20">
-      <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-3xl p-8 shadow-sm space-y-6">
+      <div className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border rounded-3xl p-5 sm:p-8 shadow-sm space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary dark:text-dark-primary flex items-center justify-center mx-auto">
             <span className="material-symbols-outlined text-2xl">lock</span>
           </div>
           <h1 className="font-manrope font-extrabold text-2xl text-light-text-main dark:text-white">
-            Вход в аккаунт
+            {t('login_title')}
           </h1>
           <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary">
-            Войдите, чтобы оформлять заказы, сохранять избранное и управлять адресами
+            {t('login_sub')}
           </p>
         </div>
 
@@ -62,7 +64,7 @@ export default function Login() {
         <form onSubmit={handleSubmit} className="space-y-4 text-xs">
           <div className="space-y-1">
             <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-              Email *
+              {t('login_email_label')} *
             </label>
             <input
               type="email"
@@ -77,7 +79,7 @@ export default function Login() {
 
           <div className="space-y-1">
             <label className="font-bold text-light-text-secondary dark:text-dark-text-secondary">
-              Пароль *
+              {t('login_password_label')} *
             </label>
             <input
               type="password"
@@ -98,24 +100,24 @@ export default function Login() {
             {submitting && (
               <span className="material-symbols-outlined animate-spin text-base">progress_activity</span>
             )}
-            <span>Войти</span>
+            <span>{t('login_btn')}</span>
           </button>
         </form>
 
-        <div className="bg-light-bg dark:bg-dark-bg rounded-xl p-3 text-[11px] text-light-text-secondary dark:text-dark-text-secondary space-y-1 border border-light-border/60 dark:border-dark-border/60">
-          <div className="font-bold text-light-text-main dark:text-white">Демо-аккаунты:</div>
+        <div className="bg-light-bg dark:bg-dark-bg rounded-xl p-3 text-[11px] text-light-text-secondary dark:text-dark-text-secondary space-y-1 border border-light-border/60 dark:border-dark-border/60 break-words">
+          <div className="font-bold text-light-text-main dark:text-white">{t('login_demo_title')}</div>
           <div>
-            Клиент: <code className="font-mono">madina.karimova@gmail.com</code> / <code className="font-mono">DafnaUser123!</code>
+            {t('login_demo_client')}: <code className="font-mono break-all">madina.karimova@gmail.com</code> / <code className="font-mono">DafnaUser123!</code>
           </div>
           <div>
-            Админ: <code className="font-mono">admin@dafna.uz</code> / <code className="font-mono">Admin123!</code>
+            {t('login_demo_admin')}: <code className="font-mono break-all">admin@dafna.uz</code> / <code className="font-mono">Admin123!</code>
           </div>
         </div>
 
         <p className="text-center text-xs text-light-text-secondary dark:text-dark-text-secondary">
-          Нет аккаунта?{' '}
+          {t('login_no_account')}{' '}
           <Link to="/register" className="text-primary dark:text-dark-primary font-bold hover:underline">
-            Зарегистрироваться
+            {t('login_register_link')}
           </Link>
         </p>
       </div>

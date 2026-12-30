@@ -8,7 +8,7 @@ const FavoritesContext = createContext();
 
 export const FavoritesProvider = ({ children }) => {
   const { isAuthenticated } = useAuth();
-  const { currentLang } = useLanguage();
+  const { currentLang, t } = useLanguage();
   const { showToast } = useToast();
 
   const [favorites, setFavorites] = useState(() => {
@@ -63,7 +63,7 @@ export const FavoritesProvider = ({ children }) => {
           return prev.filter((i) => i.id !== product.id);
         });
       } catch (err) {
-        showToast(err.message || 'Не удалось обновить избранное', 'error');
+        showToast(err.message || t('err_favorites_update'), 'error');
       }
       return;
     }

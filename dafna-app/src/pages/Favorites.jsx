@@ -12,7 +12,7 @@ export default function Favorites() {
     <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-10">
       
       {/* Breadcrumbs */}
-      <div className="flex gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-6">
+      <div className="flex flex-wrap gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-6">
         <Link to="/" className="hover:text-primary">{t('home_link')}</Link>
         <span>/</span>
         <span className="font-bold text-primary dark:text-dark-primary">{t('favorites_link')}</span>
@@ -23,7 +23,7 @@ export default function Favorites() {
       </h1>
 
       {favorites.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {favorites.map(product => (
             <ProductCard key={product.id} product={product} />
           ))}

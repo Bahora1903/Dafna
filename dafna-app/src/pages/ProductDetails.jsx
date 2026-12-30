@@ -7,6 +7,7 @@ import { useCart } from '../context/CartContext';
 import { useFavorites } from '../context/FavoritesContext';
 import ProductCard from '../components/ProductCard';
 import QuickBuyModal from '../components/QuickBuyModal';
+import { translateCategory } from '../utils/i18nHelpers';
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -78,10 +79,10 @@ export default function ProductDetails() {
 
   return (
     <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-10">
-      <div className="flex gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-8">
-        <Link to="/" className="hover:text-primary">Home</Link>
+      <div className="flex flex-wrap gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-6 sm:mb-8">
+        <Link to="/" className="hover:text-primary">{t('home_link')}</Link>
         <span>/</span>
-        <Link to="/catalog" className="hover:text-primary">Catalog</Link>
+        <Link to="/catalog" className="hover:text-primary">{t('nav_catalog')}</Link>
         <span>/</span>
         <span className="font-bold text-primary dark:text-dark-primary">{product.name}</span>
       </div>
@@ -96,13 +97,13 @@ export default function ProductDetails() {
             />
             {product.rating >= 4.9 && (
               <span className="absolute top-4 left-4 bg-primary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                VIP Selection
+                {t('vip_selection')}
               </span>
             )}
           </div>
 
           {images.length > 1 && (
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
               {images.map((img, i) => (
                 <button
                   key={i}
@@ -118,10 +119,10 @@ export default function ProductDetails() {
           )}
         </div>
 
-        <div className="space-y-6 md:sticky md:top-24">
+        <div className="space-y-6 md:sticky md:top-36 xl:top-40 min-w-0">
           <div className="space-y-2">
             <span className="text-[10px] uppercase font-extrabold text-light-text-secondary dark:text-dark-accent tracking-widest">
-              {product.category} • {product.brand}
+              {translateCategory(product.category_key, product.category, t)} • {product.brand}
             </span>
             <h1 className="font-manrope font-extrabold text-2xl md:text-4xl text-light-text-main dark:text-white leading-tight">
               {product.name}
@@ -135,10 +136,10 @@ export default function ProductDetails() {
                 <span className="font-bold text-light-text-main dark:text-white">{product.rating}</span>
               </div>
               <span className="text-light-border dark:text-dark-border">|</span>
-              <span className="text-light-text-secondary">{product.reviews_count ?? 0} reviews</span>
+              <span className="text-light-text-secondary">{product.reviews_count ?? 0} {t('reviews_count_label')}</span>
               <span className="text-light-border dark:text-dark-border">|</span>
               <span className={product.in_stock ? 'text-green-500 font-bold' : 'text-red-500 font-bold'}>
-                {product.in_stock ? 'In stock' : 'Out of stock'}
+                {product.in_stock ? t('in_stock') : t('out_of_stock')}
               </span>
             </div>
           </div>
@@ -154,10 +155,10 @@ export default function ProductDetails() {
           {(product.colors || []).length > 0 && (
             <div className="space-y-3 pt-4 border-t border-light-border dark:border-dark-border">
               <h4 className="text-xs uppercase font-bold text-light-text-secondary tracking-wider">
-                Select Variant:{' '}
+                {t('select_variant')}:{' '}
                 <span className="text-light-text-main dark:text-white font-extrabold ml-1">{selectedColor}</span>
               </h4>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {product.colors.map((color, idx) => (
                   <button
                     key={color}
@@ -235,7 +236,7 @@ export default function ProductDetails() {
               className="w-full py-3 rounded-lg bg-[#C8A97E]/15 hover:bg-[#C8A97E]/25 text-light-text-main dark:text-white border border-[#C8A97E]/40 font-bold text-xs flex items-center justify-center gap-1.5 transition-all"
             >
               <span className="material-symbols-outlined text-base text-[#C8A97E]">bolt</span>
-              <span>{t('buy_one_click')} — без регистрации</span>
+              <span>{t('buy_one_click_no_reg', { label: t('buy_one_click') })}</span>
             </button>
           </div>
 
@@ -247,12 +248,12 @@ export default function ProductDetails() {
           />
 
           <div className="space-y-4 pt-6 border-t border-light-border dark:border-dark-border">
-            <div className="flex border-b border-light-border dark:border-dark-border">
+            <div className="flex border-b border-light-border dark:border-dark-border overflow-x-auto custom-scroll-hide gap-5">
               {['desc', 'specs', 'delivery'].map((tab) => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`pb-2 pr-6 text-xs font-bold uppercase transition-all border-b-2 ${
+                  className={`pb-2 whitespace-nowrap text-xs font-bold uppercase transition-all border-b-2 shrink-0 ${
                     activeTab === tab
                       ? 'border-primary text-primary dark:text-dark-primary'
                       : 'border-transparent text-light-text-secondary opacity-70'
@@ -276,17 +277,15 @@ export default function ProductDetails() {
                       ['warranty', product.specs.warranty],
                     ].map(([k, val]) => (
                       <tr key={k} className="border-b border-light-border dark:border-dark-border last:border-0">
-                        <td className="py-2.5 font-bold w-1/3 text-light-text-main dark:text-white">{t(k)}</td>
-                        <td className="py-2.5">{val || '—'}</td>
+                        <td className="py-2.5 pr-3 font-bold w-2/5 sm:w-1/3 text-light-text-main dark:text-white break-words">{t(k)}</td>
+                        <td className="py-2.5 break-words">{val || '—'}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               )}
               {activeTab === 'delivery' && (
-                <p>
-                  We offer premium delivery services across all regions of Uzbekistan. Custom assembly is available upon arrival.
-                </p>
+                <p>{t('product_delivery_info')}</p>
               )}
             </div>
           </div>
@@ -296,9 +295,9 @@ export default function ProductDetails() {
       {related.length > 0 && (
         <section className="mt-20 pt-10 border-t border-light-border dark:border-dark-border">
           <h3 className="font-manrope font-extrabold text-xl md:text-2xl text-light-text-main dark:text-white mb-8">
-            Complete the Look
+            {t('complete_the_look')}
           </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             {related.map((prod) => (
               <ProductCard key={prod.id} product={prod} />
             ))}

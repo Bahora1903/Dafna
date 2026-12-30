@@ -23,7 +23,7 @@ export default function Search() {
         if (active) setResults(res.items || []);
       })
       .catch((err) => {
-        if (active) setError(err.message || 'Ошибка поиска');
+        if (active) setError(err.message || t('err_search'));
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -31,18 +31,18 @@ export default function Search() {
     return () => {
       active = false;
     };
-  }, [query, currentLang]);
+  }, [query, currentLang, t]);
 
   return (
     <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-10">
-      <div className="flex gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-6">
+      <div className="flex flex-wrap gap-2 text-xs text-light-text-secondary dark:text-dark-text-secondary opacity-80 mb-6">
         <Link to="/" className="hover:text-primary">{t('home_link')}</Link>
         <span>/</span>
         <span className="font-bold text-primary dark:text-dark-primary">{t('search_link')}</span>
       </div>
 
       <div className="mb-8">
-        <h1 className="font-manrope font-extrabold text-2xl md:text-4xl text-light-text-main dark:text-white">
+        <h1 className="font-manrope font-extrabold text-2xl md:text-4xl text-light-text-main dark:text-white break-words">
           {t('search_results_for')}: "{query}"
         </h1>
         <p className="text-xs text-light-text-secondary dark:text-dark-text-secondary mt-1">
@@ -51,7 +51,7 @@ export default function Search() {
       </div>
 
       {loading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {Array(4)
             .fill(0)
             .map((_, i) => (
@@ -67,7 +67,7 @@ export default function Search() {
           {error}
         </div>
       ) : results.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
           {results.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))}

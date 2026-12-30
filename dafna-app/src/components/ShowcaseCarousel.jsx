@@ -99,7 +99,7 @@ export default function ShowcaseCarousel() {
   };
 
   return (
-    <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-8">
+    <div className="max-w-[1320px] mx-auto px-4 md:px-margin-desktop py-4 sm:py-6 md:py-8">
       <div 
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -109,8 +109,8 @@ export default function ShowcaseCarousel() {
         onKeyDown={handleKeyDown}
         tabIndex="0"
         aria-roledescription="carousel"
-        aria-label="Premium Showcase Carousel"
-        className="relative w-full h-[450px] md:h-[520px] rounded-3xl overflow-hidden group shadow-xl border border-light-border/40 dark:border-dark-border/40 focus:outline-none focus:ring-2 focus:ring-primary/50"
+        aria-label={t('carousel_label')}
+        className="relative w-full h-[360px] sm:h-[420px] md:h-[480px] lg:h-[520px] rounded-2xl sm:rounded-3xl overflow-hidden group shadow-xl border border-light-border/40 dark:border-dark-border/40 focus:outline-none focus:ring-2 focus:ring-primary/50"
       >
         {/* Slides layers */}
         {slides.map((slide, idx) => {
@@ -136,8 +136,8 @@ export default function ShowcaseCarousel() {
               <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/50 to-transparent flex items-center px-6 md:px-16" />
 
               {/* Slide text contents */}
-              <div className="absolute inset-y-0 left-0 flex items-center px-6 md:px-16 z-20 max-w-xl text-left">
-                <div className="space-y-4 text-white">
+              <div className="absolute inset-y-0 left-0 flex items-center px-5 sm:px-10 md:px-16 z-20 max-w-xl text-left">
+                <div className="space-y-3 sm:space-y-4 text-white">
                   
                   {/* Subtitle */}
                   <span 
@@ -150,7 +150,7 @@ export default function ShowcaseCarousel() {
 
                   {/* Heading */}
                   <h2 
-                    className={`font-manrope text-3xl md:text-5xl font-extrabold leading-tight text-white transition-all duration-700 delay-100 transform ${
+                    className={`font-manrope text-2xl sm:text-3xl md:text-5xl font-extrabold leading-tight text-white transition-all duration-700 delay-100 transform ${
                       isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                   >
@@ -168,19 +168,19 @@ export default function ShowcaseCarousel() {
 
                   {/* Actions buttons */}
                   <div 
-                    className={`flex gap-3 pt-4 transition-all duration-700 delay-300 transform ${
+                    className={`flex flex-wrap gap-2.5 sm:gap-3 pt-2 sm:pt-4 transition-all duration-700 delay-300 transform ${
                       isActive ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
                     }`}
                   >
                     <button 
                       onClick={() => navigate('/catalog')}
-                      className="bg-primary hover:bg-primary-hover text-white px-6 py-2.5 rounded-lg font-bold text-xs shadow-md transition-all active:scale-95 hover:scale-105"
+                      className="bg-primary hover:bg-primary-hover text-white px-5 sm:px-6 py-2.5 rounded-lg font-bold text-xs shadow-md transition-all active:scale-95 hover:scale-105 whitespace-nowrap"
                     >
                       {t('buy_now')}
                     </button>
                     <Link 
                       to="/about"
-                      className="border border-white/40 bg-white/10 hover:bg-white/20 text-white px-6 py-2.5 rounded-lg font-bold text-xs transition-all hover:scale-105"
+                      className="border border-white/40 bg-white/10 hover:bg-white/20 text-white px-5 sm:px-6 py-2.5 rounded-lg font-bold text-xs transition-all hover:scale-105 whitespace-nowrap"
                     >
                       {t('browse_all')}
                     </Link>
@@ -196,15 +196,15 @@ export default function ShowcaseCarousel() {
         {/* Outlined glassmorphism chevron arrows */}
         <button 
           onClick={handlePrev}
-          aria-label="Previous slide"
-          className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-white/20 bg-white/10 dark:bg-black/20 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white/20 active:scale-90"
+          aria-label={t('prev_slide')}
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/20 bg-white/10 dark:bg-black/20 backdrop-blur-md items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white/20 active:scale-90"
         >
           <span className="material-symbols-outlined text-lg">chevron_left</span>
         </button>
         <button 
           onClick={handleNext}
-          aria-label="Next slide"
-          className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full border border-white/20 bg-white/10 dark:bg-black/20 backdrop-blur-md flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white/20 active:scale-90"
+          aria-label={t('next_slide')}
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-11 md:h-11 rounded-full border border-white/20 bg-white/10 dark:bg-black/20 backdrop-blur-md items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 hover:bg-white/20 active:scale-90"
         >
           <span className="material-symbols-outlined text-lg">chevron_right</span>
         </button>
@@ -215,7 +215,7 @@ export default function ShowcaseCarousel() {
             <button
               key={idx}
               onClick={() => setCurrentSlide(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
+              aria-label={t('go_to_slide', { num: idx + 1 })}
               className={`h-2 rounded-full transition-all duration-300 ${
                 currentSlide === idx 
                   ? 'bg-[#C8A97E] w-6' 
