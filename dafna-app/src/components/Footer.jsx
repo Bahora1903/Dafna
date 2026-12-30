@@ -7,8 +7,8 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="bg-[#F1F1EF] dark:bg-dark-card text-light-text-secondary dark:text-dark-text-secondary py-16 px-4 md:px-margin-desktop border-t border-light-border dark:border-dark-border mt-auto transition-colors duration-300">
-      <div className="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-[#F1F1EF] dark:bg-dark-card text-light-text-secondary dark:text-dark-text-secondary py-12 md:py-16 px-4 lg:px-margin-desktop border-t border-light-border dark:border-dark-border mt-auto transition-colors duration-300">
+      <div className="max-w-[1320px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         
         {/* Logo & Call Center */}
         <div className="space-y-4">
@@ -82,6 +82,7 @@ export default function Footer() {
             <li><Link to="/about" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_about')}</Link></li>
             <li><Link to="/delivery" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_delivery')}</Link></li>
             <li><Link to="/compare" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_compare')}</Link></li>
+            <li><Link to="/b2b" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('nav_b2b_footer')}</Link></li>
             <li><Link to="/profile" className="hover:text-primary dark:hover:text-dark-primary transition-colors">{t('footer_link_vip')}</Link></li>
           </ul>
         </div>
@@ -101,9 +102,9 @@ export default function Footer() {
 
       </div>
 
-      <div className="max-w-[1320px] mx-auto mt-12 pt-8 border-t border-light-border dark:border-dark-border/40 flex flex-col md:flex-row justify-between items-center gap-4 text-[10px] font-semibold">
+      <div className="max-w-[1320px] mx-auto mt-10 md:mt-12 pt-6 md:pt-8 border-t border-light-border dark:border-dark-border/40 flex flex-col sm:flex-row justify-between items-center gap-3 text-[10px] font-semibold text-center sm:text-left">
         <p>{t('footer_copyright')}</p>
-        <div className="flex gap-6">
+        <div className="flex flex-wrap justify-center sm:justify-end gap-3 sm:gap-6">
           <span className="opacity-80">{t('footer_designed')}</span>
           <span className="opacity-80">{t('footer_payments')}</span>
         </div>

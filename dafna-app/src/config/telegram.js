@@ -1,2 +1,3 @@
-export const TELEGRAM_BOT_TOKEN = "8985407987:AAFJG1Yww29IVqpYkOvvz8f7hHT0v9ly2eU";
-export const TELEGRAM_CHAT_ID = "7932966110";
+// Telegram credentials were moved to backend/.env for security.
+// Rotate the previously exposed token in @BotFather before deploying.
+export const TELEGRAM_MOVED_TO_BACKEND = true;

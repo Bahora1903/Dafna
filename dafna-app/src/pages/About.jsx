@@ -15,7 +15,7 @@ export default function About() {
       
       {/* Hero section */}
       <section className="text-center max-w-2xl mx-auto space-y-4">
-        <span className="text-xs uppercase font-extrabold text-primary dark:text-dark-primary tracking-widest">EST. 1995</span>
+        <span className="text-xs uppercase font-extrabold text-primary dark:text-dark-primary tracking-widest">{t('about_est')}</span>
         <h1 className="font-manrope font-extrabold text-3xl md:text-5xl text-light-text-main dark:text-white leading-tight">
           {t('about_hero_title')}
         </h1>
@@ -25,14 +25,14 @@ export default function About() {
       </section>
 
       {/* Production Facility Statistics */}
-      <section className="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 text-center">
         {[
           { stat: "30+", label: t('about_stat_1') },
           { stat: "50,000+", label: t('about_stat_2') },
           { stat: "5+", label: t('about_stat_3') },
-          { stat: "10 Years", label: t('about_stat_4') }
+          { stat: t('about_stat_4_val'), label: t('about_stat_4') }
         ].map((item, idx) => (
-          <div key={idx} className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border p-6 rounded-2xl shadow-sm">
+          <div key={idx} className="bg-white dark:bg-dark-card border border-light-border dark:border-dark-border p-4 sm:p-6 rounded-2xl shadow-sm">
             <span className="font-manrope font-extrabold text-2xl md:text-3xl text-primary dark:text-dark-primary block mb-1">
               {item.stat}
             </span>
